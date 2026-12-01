@@ -3,7 +3,7 @@
 ///|
 /// HTTP handler type
 pub struct LlmHttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 ///|
@@ -211,7 +211,7 @@ fn decode_response(data : Bytes) -> ChatResponse raise LlmError {
                   Some(Object(m)) => parse_message(m)
                   _ => Message::assistant("")
                 }
-                choices.push({ index, message, finish_reason })
+                choices.push({ index, message, finish_reason, })
               }
               _ => ()
             }
@@ -236,7 +236,7 @@ fn decode_response(data : Bytes) -> ChatResponse raise LlmError {
         }
         _ => None
       }
-      { id, model, choices, usage }
+      { id, model, choices, usage, }
     }
     _ => raise InvalidResponse("expected object")
   }
@@ -282,11 +282,11 @@ fn parse_message(obj : Map[String, Json]) -> Message {
                   Some(String(s)) => s
                   _ => "{}"
                 }
-                { name, arguments }
+                { name, arguments, }
               }
-              _ => { name: "", arguments: "{}" }
+              _ => { name: "", arguments: "{}", }
             }
-            calls.push({ id, tool_type, function })
+            calls.push({ id, tool_type, function, })
           }
           _ => ()
         }
@@ -299,7 +299,7 @@ fn parse_message(obj : Map[String, Json]) -> Message {
     }
     _ => None
   }
-  { role, content, tool_call_id, tool_calls }
+  { role, content, tool_call_id, tool_calls, }
 }
 
 ///|
@@ -308,10 +308,10 @@ pub fn OpenRouterClient::chat(
   self : OpenRouterClient,
   messages : Array[Message],
   handler : LlmHttpHandler,
-  tools? : Array[Tool]? = None,
-  model? : String? = None,
-  max_tokens? : Int? = None,
-  temperature? : Double? = None,
+  tools~ : Array[Tool]? = None,
+  model~ : String? = None,
+  max_tokens~ : Int32? = None,
+  temperature~ : Double? = None,
 ) -> ChatResponse raise LlmError {
   let req : ChatRequest = {
     model: model.unwrap_or(self.config.default_model),
@@ -345,8 +345,8 @@ pub fn OpenRouterClient::simple_chat(
   self : OpenRouterClient,
   prompt : String,
   handler : LlmHttpHandler,
-  system? : String? = None,
-  model? : String? = None,
+  system~ : String? = None,
+  model~ : String? = None,
 ) -> String raise LlmError {
   let messages : Array[Message] = []
   match system {

@@ -16,7 +16,7 @@ pub struct Process {
   pid : Pid
   name : String
   mut state : ProcessState
-  mut exit_code : Int?
+  mut exit_code : Int32?
   parent : Pid?
   children : Array[Pid]
 
@@ -27,19 +27,19 @@ pub struct Process {
 
   // Execution
   step_fn : ProcessFn
-  mut tick_count : Int // How many ticks executed
-  mut sleep_ticks : Int // Ticks to sleep (when Sleeping)
-  mut waiting_sem : Int? // Semaphore ID waiting on
+  mut tick_count : Int32 // How many ticks executed
+  mut sleep_ticks : Int32 // Ticks to sleep (when Sleeping)
+  mut waiting_sem : Int32? // Semaphore ID waiting on
   mut waiting_pid : Pid? // PID waiting for
 
   // Signals
   pending_signals : Array[Signal]
-  signal_handlers : Map[Int, (Signal) -> StepResult]
+  signal_handlers : Map[Int32, (Signal) -> StepResult]
 }
 
 ///|
 /// Global PID counter
-let next_pid : Ref[Int] = { val: 1 }
+let next_pid : Ref[Int32] = { val: 1, }
 
 ///|
 /// Create a new process
@@ -90,7 +90,7 @@ pub fn Process::get_state(self : Process) -> ProcessState {
 
 ///|
 /// Get exit code (only valid when Zombie)
-pub fn Process::get_exit_code(self : Process) -> Int? {
+pub fn Process::get_exit_code(self : Process) -> Int32? {
   self.exit_code
 }
 
@@ -183,7 +183,7 @@ pub fn Process::write_stdin(self : Process, data : Bytes) -> Unit {
 
 ///|
 /// Read from stdin buffer
-pub fn Process::read_stdin(self : Process, max_len : Int) -> Bytes {
+pub fn Process::read_stdin(self : Process, max_len : Int32) -> Bytes {
   let len = if self.stdin_buf.length() < max_len {
     self.stdin_buf.length()
   } else {
@@ -235,7 +235,7 @@ pub fn Process::read_stderr(self : Process) -> Bytes {
 
 ///|
 /// Helper to convert signal to int
-fn signal_to_int(sig : Signal) -> Int {
+fn signal_to_int(sig : Signal) -> Int32 {
   match sig {
     SIGTERM => 15
     SIGKILL => 9

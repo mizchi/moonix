@@ -26,7 +26,7 @@ pub fn AgentRuntime::snapshot(
   for k, v in self.env {
     env.set(k, v)
   }
-  { git_snapshot, effect_log_head, env, cwd: self.cwd }
+  { git_snapshot, effect_log_head, env, cwd: self.cwd, }
 }
 
 ///|
@@ -72,14 +72,14 @@ pub fn AgentRuntime::rollback(
   } else {
     None
   }
-  { restored_fs: true, irreversible_effects, warning }
+  { restored_fs: true, irreversible_effects, warning, }
 }
 
 ///|
 /// Get commit history
 pub fn AgentRuntime::history(
   self : AgentRuntime,
-  max_count? : Int = 100,
+  max_count~ : Int32 = 100,
 ) -> Array[@gitfs.SnapshotId] raise RuntimeError {
   self.fs.history(max_count~) catch {
     e => raise GitError(e.to_string())
@@ -184,7 +184,7 @@ pub fn AgentRuntime::fork(
 pub fn AgentRuntime::fork_here(
   self : AgentRuntime,
   branch_name : String,
-  message? : String = "fork point",
+  message~ : String = "fork point",
 ) -> RuntimeSnapshot raise RuntimeError {
   if !self.capabilities.has(fn(cap) {
       match cap {

@@ -58,13 +58,13 @@ pub fn HttpRequest::get_method(Self) -> HttpMethod
 pub fn HttpRequest::new(HttpMethod, String, Array[(String, String)], Bytes) -> Self
 
 pub struct HttpResponse {
-  status : Int
+  status : Int32
   status_text : String
   headers : Array[(String, String)]
   body : Bytes
 }
 pub fn HttpResponse::add_header(Self, String, String) -> Self
-pub fn HttpResponse::new(Int, String) -> Self
+pub fn HttpResponse::new(Int32, String) -> Self
 pub fn HttpResponse::not_found() -> Self
 pub fn HttpResponse::ok() -> Self
 pub fn HttpResponse::set_body(Self, Bytes) -> Self
@@ -73,20 +73,20 @@ pub fn HttpResponse::set_body_string(Self, String) -> Self
 pub struct HttpServer {
   network : VirtualNetwork
   socket : VSocket
-  port : Int
+  port : Int32
   handlers : Map[String, HttpHandler]
 }
-pub fn HttpServer::get_port(Self) -> Int
+pub fn HttpServer::get_port(Self) -> Int32
 pub fn HttpServer::handle(Self, String, HttpHandler) -> Unit
-pub fn HttpServer::new(VirtualNetwork, Int) -> Self raise NetError
+pub fn HttpServer::new(VirtualNetwork, Int32) -> Self raise NetError
 pub fn HttpServer::process_one(Self) -> Bool
 
 pub struct NetAddr {
   host : String
-  port : Int
+  port : Int32
 }
-pub fn NetAddr::localhost(Int) -> Self
-pub fn NetAddr::new(String, Int) -> Self
+pub fn NetAddr::localhost(Int32) -> Self
+pub fn NetAddr::new(String, Int32) -> Self
 pub impl Show for NetAddr
 
 pub enum SocketState {
@@ -98,7 +98,7 @@ pub enum SocketState {
 }
 
 pub struct VSocket {
-  id : Int
+  id : Int32
   mut state : SocketState
   mut local_addr : NetAddr?
   mut remote_addr : NetAddr?
@@ -107,7 +107,7 @@ pub struct VSocket {
 }
 pub fn VSocket::bind(Self, NetAddr) -> Unit raise NetError
 pub fn VSocket::close(Self) -> Unit
-pub fn VSocket::get_id(Self) -> Int
+pub fn VSocket::get_id(Self) -> Int32
 pub fn VSocket::get_local_addr(Self) -> NetAddr?
 pub fn VSocket::get_state(Self) -> SocketState
 pub fn VSocket::has_data(Self) -> Bool
@@ -115,19 +115,19 @@ pub fn VSocket::listen(Self) -> Unit raise NetError
 pub fn VSocket::new() -> Self
 pub fn VSocket::pop_send_data(Self) -> Bytes
 pub fn VSocket::push_recv_data(Self, Bytes) -> Unit
-pub fn VSocket::read(Self, Int) -> Bytes raise NetError
+pub fn VSocket::read(Self, Int32) -> Bytes raise NetError
 pub fn VSocket::set_connected(Self, NetAddr) -> Unit
-pub fn VSocket::write(Self, Bytes) -> Int raise NetError
+pub fn VSocket::write(Self, Bytes) -> Int32 raise NetError
 
 pub struct VirtualNetwork {
-  listeners : Map[Int, VSocket]
+  listeners : Map[Int32, VSocket]
   mut connections : Array[Connection]
-  pending : Map[Int, Array[VSocket]]
+  pending : Map[Int32, Array[VSocket]]
 }
 pub fn VirtualNetwork::accept(Self, VSocket) -> VSocket?
 pub fn VirtualNetwork::cleanup(Self) -> Unit
 pub fn VirtualNetwork::connect(Self, VSocket, NetAddr) -> Unit raise NetError
-pub fn VirtualNetwork::has_pending(Self, Int) -> Bool
+pub fn VirtualNetwork::has_pending(Self, Int32) -> Bool
 pub fn VirtualNetwork::new() -> Self
 pub fn VirtualNetwork::register_listener(Self, VSocket) -> Unit raise NetError
 pub fn VirtualNetwork::transfer(Self) -> Unit

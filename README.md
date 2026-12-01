@@ -34,6 +34,13 @@ moonix provides a sandboxed POSIX-like environment that runs entirely in-memory,
 moon add mizchi/moonix
 ```
 
+Run the source tests with the pinned dependency revisions:
+
+```sh
+git submodule update --init
+moon test --target wasm
+```
+
 CLI runner (for component execution via wasmtime):
 
 ```bash

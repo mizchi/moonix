@@ -1,16 +1,16 @@
 ///|
 pub struct FsAdapter {
   kernel : Kernel
-  mut current_descriptor : Int
+  mut current_descriptor : Int32
 }
 
 ///|
 pub fn FsAdapter::new(kernel : Kernel) -> FsAdapter {
-  { kernel, current_descriptor: 0 }
+  { kernel, current_descriptor: 0, }
 }
 
 ///|
-pub fn FsAdapter::set_descriptor(self : FsAdapter, id : Int) -> Unit {
+pub fn FsAdapter::set_descriptor(self : FsAdapter, id : Int32) -> Unit {
   self.current_descriptor = id
 }
 
@@ -46,7 +46,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_read_vi
     Ok(path) =>
       try {
         let data = self.kernel.fs.read_file(path)
-        let start = p3_filesize_to_u64(offset).to_int()
+        let start = offset.to_int()
         if start >= data.length() {
           Ok(b"")
         } else {
@@ -78,7 +78,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_write_v
         } else {
           b""
         }
-        let start = p3_filesize_to_u64(offset).to_int()
+        let start = offset.to_int()
         let new_len = if start + data.length() > existing.length() {
           start + data.length()
         } else {
@@ -153,7 +153,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_sync_da
 pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_get_flags(
   _self,
 ) {
-  Ok(p3_descriptor_flags_from_uint(3U))
+  Ok(3U)
 }
 
 ///|
@@ -186,7 +186,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_set_siz
         } else {
           b""
         }
-        let new_len = p3_filesize_to_u64(size).to_int()
+        let new_len = size.to_int()
         if new_len <= existing.length() {
           let result : Array[Byte] = []
           for i = 0; i < new_len; i = i + 1 {
@@ -277,8 +277,8 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_create_
 ///|
 fn make_stat(s : @fs.FileStat) -> @p3.FilesystemTypesDescriptorStat {
   {
-    link_count: p3_link_count_from_u64(1UL),
-    size: p3_filesize_from_u64(s.size.to_uint64()),
+    link_count: 1UL,
+    size: s.size.to_uint64(),
     data_access_timestamp: None,
     data_modification_timestamp: None,
     status_change_timestamp: None,
@@ -367,7 +367,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_open_at
       } else {
         @p3.FilesystemTypesDescriptorType::RegularFile
       }
-      let id = self.kernel.alloc_descriptor({ path: target, type_ })
+      let id = self.kernel.alloc_descriptor({ path: target, type_, })
       Ok(@p3.FilesystemTypesDescriptor(id))
     }
   }
@@ -490,7 +490,7 @@ pub impl @p3.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_metadat
       for i = 0; i < target.length(); i = i + 1 {
         h = h * 31UL + target[i].to_int().to_uint64()
       }
-      Ok(@p3.FilesystemTypesMetadataHashValue::{ lower: h, upper: 0UL })
+      Ok(@p3.FilesystemTypesMetadataHashValue::{ lower: h, upper: 0UL, })
     }
   }
 }

@@ -15,20 +15,20 @@ pub fn HttpHandler::new(f : (HttpRequest) -> HttpResponse) -> HttpHandler {
 pub struct HttpServer {
   network : VirtualNetwork
   socket : VSocket
-  port : Int
+  port : Int32
   handlers : Map[String, HttpHandler]
 }
 
 ///|
 pub fn HttpServer::new(
   network : VirtualNetwork,
-  port : Int,
+  port : Int32,
 ) -> HttpServer raise NetError {
   let socket = VSocket::new()
   socket.bind(NetAddr::localhost(port))
   socket.listen()
   network.register_listener(socket)
-  { network, socket, port, handlers: {} }
+  { network, socket, port, handlers: {}, }
 }
 
 ///|
@@ -89,7 +89,7 @@ pub fn HttpServer::process_one(self : HttpServer) -> Bool {
 
 ///|
 /// Get the port
-pub fn HttpServer::get_port(self : HttpServer) -> Int {
+pub fn HttpServer::get_port(self : HttpServer) -> Int32 {
   self.port
 }
 

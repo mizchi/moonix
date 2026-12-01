@@ -15,7 +15,7 @@ pub struct RuntimeSnapshot {
   /// Git commit ID
   git_snapshot : @gitfs.SnapshotId
   /// Effect log position at snapshot time
-  effect_log_head : Int
+  effect_log_head : Int32
   /// Environment variables
   env : Map[String, String]
   /// Working directory
@@ -45,7 +45,10 @@ pub struct RuntimeConfig {
 ///|
 /// Default configuration
 pub fn RuntimeConfig::default() -> RuntimeConfig {
-  { author: "moonix-agent", capabilities: @capability.CapabilitySet::sandbox() }
+  {
+    author: "moonix-agent",
+    capabilities: @capability.CapabilitySet::sandbox(),
+  }
 }
 
 ///|

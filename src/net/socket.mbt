@@ -3,7 +3,7 @@
 ///|
 /// Virtual socket
 pub struct VSocket {
-  id : Int
+  id : Int32
   mut state : SocketState
   mut local_addr : NetAddr?
   mut remote_addr : NetAddr?
@@ -13,7 +13,7 @@ pub struct VSocket {
 
 ///|
 /// Global socket ID counter
-let next_socket_id : Ref[Int] = { val: 1 }
+let next_socket_id : Ref[Int32] = { val: 1, }
 
 ///|
 pub fn VSocket::new() -> VSocket {
@@ -30,7 +30,7 @@ pub fn VSocket::new() -> VSocket {
 }
 
 ///|
-pub fn VSocket::get_id(self : VSocket) -> Int {
+pub fn VSocket::get_id(self : VSocket) -> Int32 {
   self.id
 }
 
@@ -75,7 +75,7 @@ pub fn VSocket::close(self : VSocket) -> Unit {
 
 ///|
 /// Write data to socket
-pub fn VSocket::write(self : VSocket, data : Bytes) -> Int raise NetError {
+pub fn VSocket::write(self : VSocket, data : Bytes) -> Int32 raise NetError {
   match self.state {
     Connected => {
       for b in data {
@@ -90,7 +90,7 @@ pub fn VSocket::write(self : VSocket, data : Bytes) -> Int raise NetError {
 
 ///|
 /// Read data from socket
-pub fn VSocket::read(self : VSocket, max_len : Int) -> Bytes raise NetError {
+pub fn VSocket::read(self : VSocket, max_len : Int32) -> Bytes raise NetError {
   match self.state {
     Connected => {
       let len = if self.recv_buffer.length() < max_len {

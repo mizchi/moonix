@@ -1,10 +1,10 @@
 ///|
 pub struct IoAdapter {
   kernel : Kernel
-  mut current_input_stream : Int
-  mut current_output_stream : Int
-  mut current_error : Int
-  mut current_pollable : Int
+  mut current_input_stream : Int32
+  mut current_output_stream : Int32
+  mut current_error : Int32
+  mut current_pollable : Int32
 }
 
 ///|
@@ -19,22 +19,22 @@ pub fn IoAdapter::new(kernel : Kernel) -> IoAdapter {
 }
 
 ///|
-pub fn IoAdapter::set_input_stream(self : IoAdapter, id : Int) -> Unit {
+pub fn IoAdapter::set_input_stream(self : IoAdapter, id : Int32) -> Unit {
   self.current_input_stream = id
 }
 
 ///|
-pub fn IoAdapter::set_output_stream(self : IoAdapter, id : Int) -> Unit {
+pub fn IoAdapter::set_output_stream(self : IoAdapter, id : Int32) -> Unit {
   self.current_output_stream = id
 }
 
 ///|
-pub fn IoAdapter::set_error(self : IoAdapter, id : Int) -> Unit {
+pub fn IoAdapter::set_error(self : IoAdapter, id : Int32) -> Unit {
   self.current_error = id
 }
 
 ///|
-pub fn IoAdapter::set_pollable(self : IoAdapter, id : Int) -> Unit {
+pub fn IoAdapter::set_pollable(self : IoAdapter, id : Int32) -> Unit {
   self.current_pollable = id
 }
 
@@ -371,7 +371,7 @@ pub impl @p2.WasiIoPollAdapter for IoAdapter with fn pollable_block(_self) {
 
 ///|
 pub impl @p2.WasiIoPollAdapter for IoAdapter with fn poll(_self, pollables) {
-  let result : Array[UInt] = []
+  let result : Array[UInt32] = []
   for i = 0; i < pollables.length(); i = i + 1 {
     result.push(i.reinterpret_as_uint())
   }

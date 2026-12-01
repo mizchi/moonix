@@ -13,13 +13,10 @@ pub fn run() -> Result[Unit, Unit] {
   let no_path_flags = @fs.PathFlags::from_bits(0)
   let no_open_flags = @fs.OpenFlags::from_bits(0)
   let read_flags = @fs.Read
-  let input_fd = match @fs.descriptor_open_at(
-    root_desc,
-    no_path_flags,
-    "input.txt",
-    no_open_flags,
-    read_flags,
-  ) {
+  let input_fd = match
+    @fs.descriptor_open_at(
+      root_desc, no_path_flags, "input.txt", no_open_flags, read_flags,
+    ) {
     Ok(fd) => fd
     Err(_) => return Err(())
   }
@@ -32,13 +29,10 @@ pub fn run() -> Result[Unit, Unit] {
   let output = "processed: " + trimmed
   let create_flags = @fs.OpenFlags::from_bits(1)
   let write_flags = @fs.Write
-  let output_fd = match @fs.descriptor_open_at(
-    root_desc,
-    no_path_flags,
-    "output.txt",
-    create_flags,
-    write_flags,
-  ) {
+  let output_fd = match
+    @fs.descriptor_open_at(
+      root_desc, no_path_flags, "output.txt", create_flags, write_flags,
+    ) {
     Ok(fd) => fd
     Err(_) => return Err(())
   }
@@ -57,22 +51,25 @@ pub fn run() -> Result[Unit, Unit] {
   let wc = @wall_clock.now()
   write_line(
     stdout_stream,
-    "wall-clock:now:" + wc.seconds.to_string() + ":" + wc.nanoseconds.to_string(),
+    "wall-clock:now:" +
+    wc.seconds.to_string() +
+    ":" +
+    wc.nanoseconds.to_string(),
   )
   let wc_res = @wall_clock.resolution()
   write_line(
     stdout_stream,
-    "wall-clock:resolution:" + wc_res.seconds.to_string() + ":" + wc_res.nanoseconds.to_string(),
+    "wall-clock:resolution:" +
+    wc_res.seconds.to_string() +
+    ":" +
+    wc_res.nanoseconds.to_string(),
   )
 
   // === clocks/monotonic-clock ===
   let mc_now = @mono_clock.now()
   write_line(stdout_stream, "monotonic-clock:now:" + mc_now.to_string())
   let mc_res = @mono_clock.resolution()
-  write_line(
-    stdout_stream,
-    "monotonic-clock:resolution:" + mc_res.to_string(),
-  )
+  write_line(stdout_stream, "monotonic-clock:resolution:" + mc_res.to_string())
   let mc_pollable = @mono_clock.subscribe_duration(1000UL)
   let mc_ready = @poll.pollable_ready(mc_pollable)
   write_line(
@@ -87,16 +84,14 @@ pub fn run() -> Result[Unit, Unit] {
     "random:get_random_bytes:len:" + rand_bytes.length().to_string(),
   )
   let rand_u64 = @random.get_random_u64()
-  write_line(
-    stdout_stream,
-    "random:get_random_u64:" + rand_u64.to_string(),
-  )
+  write_line(stdout_stream, "random:get_random_u64:" + rand_u64.to_string())
 
   // === random/insecure ===
   let insecure_bytes = @insecure.get_insecure_random_bytes(4UL)
   write_line(
     stdout_stream,
-    "insecure:get_insecure_random_bytes:len:" + insecure_bytes.length().to_string(),
+    "insecure:get_insecure_random_bytes:len:" +
+    insecure_bytes.length().to_string(),
   )
   let insecure_u64 = @insecure.get_insecure_random_u64()
   write_line(
@@ -113,10 +108,7 @@ pub fn run() -> Result[Unit, Unit] {
 
   // === io/poll ===
   let poll_result = @poll.poll([mc_pollable])
-  write_line(
-    stdout_stream,
-    "poll:len:" + poll_result.length().to_string(),
-  )
+  write_line(stdout_stream, "poll:len:" + poll_result.length().to_string())
 
   // === cli/stdin ===
   let stdin_stream = @stdin.get_stdin()
@@ -129,10 +121,8 @@ pub fn run() -> Result[Unit, Unit] {
   // === cli/stderr ===
   let stderr_stream = @stderr.get_stderr()
   let stderr_msg = string_to_bytes("stderr test output\n")
-  let stderr_result = match @streams.output_stream_blocking_write_and_flush(
-    stderr_stream,
-    stderr_msg,
-  ) {
+  let stderr_result = match
+    @streams.output_stream_blocking_write_and_flush(stderr_stream, stderr_msg) {
     Ok(_) => "ok"
     Err(_) => "err"
   }
@@ -140,10 +130,7 @@ pub fn run() -> Result[Unit, Unit] {
 
   // === cli/environment ===
   let args = @environment.get_arguments()
-  write_line(
-    stdout_stream,
-    "environment:args:len:" + args.length().to_string(),
-  )
+  write_line(stdout_stream, "environment:args:len:" + args.length().to_string())
   let env_vars = @environment.get_environment()
   write_line(
     stdout_stream,
@@ -163,14 +150,14 @@ pub fn run() -> Result[Unit, Unit] {
   // === sockets/tcp-create-socket ===
   let tcp_result = match @tcp_create.create_tcp_socket(@network.Ipv4) {
     Ok(_) => "ok"
-    Err(e) => "err:" + e.to_string()
+    Err(e) => "err:" + Show::to_string(e)
   }
   write_line(stdout_stream, "sockets:tcp-create:" + tcp_result)
 
   // === sockets/udp-create-socket ===
   let udp_result = match @udp_create.create_udp_socket(@network.Ipv4) {
     Ok(_) => "ok"
-    Err(e) => "err:" + e.to_string()
+    Err(e) => "err:" + Show::to_string(e)
   }
   write_line(stdout_stream, "sockets:udp-create:" + udp_result)
 

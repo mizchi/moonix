@@ -6,7 +6,7 @@ pub struct P3MemoryConfig {
   cwd : String
   prng_seed : UInt64
   wall_seconds : UInt64
-  wall_nanoseconds : UInt
+  wall_nanoseconds : UInt32
   preopens : Array[String]
 }
 
@@ -38,7 +38,7 @@ pub struct P3MemoryContext {
 ///|
 pub fn P3MemoryContext::new(
   config : P3MemoryConfig,
-  fs? : @fs.MemFs = @fs.MemFs::new(),
+  fs~ : @fs.MemFs = @fs.MemFs::new(),
 ) -> P3MemoryContext {
   let kernel = Kernel::new(
     fs,
@@ -73,7 +73,7 @@ pub fn P3MemoryContext::get_stderr(self : P3MemoryContext) -> Bytes {
 }
 
 ///|
-pub fn P3MemoryContext::get_exit_code(self : P3MemoryContext) -> Int? {
+pub fn P3MemoryContext::get_exit_code(self : P3MemoryContext) -> Int32? {
   self.kernel.exit_code
 }
 
@@ -86,7 +86,7 @@ pub fn P3MemoryContext::get_fs(self : P3MemoryContext) -> @fs.MemFs {
 pub fn P3MemoryContext::register_http_handler(
   self : P3MemoryContext,
   handler : (String, String, Array[(String, Bytes)], Bytes) -> (
-    Int,
+    Int32,
     Array[(String, Bytes)],
     Bytes,
   ),

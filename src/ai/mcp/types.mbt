@@ -6,7 +6,7 @@
 /// JSON-RPC request
 pub(all) struct JsonRpcRequest {
   jsonrpc : String // "2.0"
-  id : Int
+  id : Int32
   rpc_method : String
   params : Json?
 }
@@ -15,7 +15,7 @@ pub(all) struct JsonRpcRequest {
 /// JSON-RPC response
 pub(all) struct JsonRpcResponse {
   jsonrpc : String // "2.0"
-  id : Int
+  id : Int32
   result : Json?
   error : JsonRpcError?
 }
@@ -23,7 +23,7 @@ pub(all) struct JsonRpcResponse {
 ///|
 /// JSON-RPC error
 pub(all) struct JsonRpcError {
-  code : Int
+  code : Int32
   message : String
   data : Json?
 }
@@ -158,30 +158,30 @@ pub(all) struct McpResourceContent {
 ///|
 /// Create a JSON-RPC request
 pub fn make_request(
-  id : Int,
+  id : Int32,
   rpc_method : String,
   params : Json?,
 ) -> JsonRpcRequest {
-  { jsonrpc: "2.0", id, rpc_method, params }
+  { jsonrpc: "2.0", id, rpc_method, params, }
 }
 
 ///|
 /// Create a JSON-RPC success response
-pub fn make_response(id : Int, result : Json) -> JsonRpcResponse {
-  { jsonrpc: "2.0", id, result: Some(result), error: None }
+pub fn make_response(id : Int32, result : Json) -> JsonRpcResponse {
+  { jsonrpc: "2.0", id, result: Some(result), error: None, }
 }
 
 ///|
 /// Create a JSON-RPC error response
 pub fn make_error_response(
-  id : Int,
-  code : Int,
+  id : Int32,
+  code : Int32,
   message : String,
 ) -> JsonRpcResponse {
   {
     jsonrpc: "2.0",
     id,
     result: None,
-    error: Some({ code, message, data: None }),
+    error: Some({ code, message, data: None, }),
   }
 }

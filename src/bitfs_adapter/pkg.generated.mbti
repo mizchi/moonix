@@ -14,8 +14,24 @@ import {
 pub struct BitFsAdapter {
   fs : @bit_io.TestFs
 }
+pub fn BitFsAdapter::copy_file(Self, String, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::exists(Self, String) -> Bool
 pub fn BitFsAdapter::get_fs(Self) -> @bit_io.TestFs
+pub fn BitFsAdapter::is_dir(Self, String) -> Bool
+pub fn BitFsAdapter::is_file(Self, String) -> Bool
+pub fn BitFsAdapter::mkdir(Self, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::mkdir_p(Self, String) -> Unit raise @fs.FsError
 pub fn BitFsAdapter::new(@bit_io.TestFs) -> Self
+pub fn BitFsAdapter::read_file(Self, String) -> Bytes raise @fs.FsError
+pub fn BitFsAdapter::read_string(Self, String) -> String raise @fs.FsError
+pub fn BitFsAdapter::readdir(Self, String) -> Array[@fs.DirEntry] raise @fs.FsError
+pub fn BitFsAdapter::remove(Self, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::rename(Self, String, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::rm_rf(Self, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::rmdir(Self, String) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::stat(Self, String) -> @fs.FileStat raise @fs.FsError
+pub fn BitFsAdapter::write_file(Self, String, Bytes) -> Unit raise @fs.FsError
+pub fn BitFsAdapter::write_string(Self, String, String) -> Unit raise @fs.FsError
 pub impl @fs.FileSystemBackend for BitFsAdapter
 
 // Type aliases

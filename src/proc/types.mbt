@@ -2,7 +2,8 @@
 
 ///|
 /// Process ID
-pub struct Pid(Int) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Pid(Int32)
 
 ///|
 pub impl Show for Pid with fn output(self, logger) {
@@ -13,7 +14,7 @@ pub impl Show for Pid with fn output(self, logger) {
 }
 
 ///|
-pub fn Pid::new(id : Int) -> Pid {
+pub fn Pid::new(id : Int32) -> Pid {
   Pid(id)
 }
 
@@ -105,10 +106,10 @@ pub fn Signal::sigusr2() -> Signal {
 pub enum StepResult {
   Continue // Process wants to continue running
   Yield // Voluntarily yield to other processes
-  Sleep(Int) // Sleep for N scheduler ticks
-  WaitSem(Int) // Wait on semaphore ID
+  Sleep(Int32) // Sleep for N scheduler ticks
+  WaitSem(Int32) // Wait on semaphore ID
   WaitPid(Pid) // Wait for another process
-  Exit(Int) // Process finished with exit code
+  Exit(Int32) // Process finished with exit code
 }
 
 // StepResult constructors
@@ -124,12 +125,12 @@ pub fn StepResult::yield_() -> StepResult {
 }
 
 ///|
-pub fn StepResult::sleep(ticks : Int) -> StepResult {
+pub fn StepResult::sleep(ticks : Int32) -> StepResult {
   Sleep(ticks)
 }
 
 ///|
-pub fn StepResult::wait_sem(sem_id : Int) -> StepResult {
+pub fn StepResult::wait_sem(sem_id : Int32) -> StepResult {
   WaitSem(sem_id)
 }
 
@@ -139,7 +140,7 @@ pub fn StepResult::wait_pid(pid : Pid) -> StepResult {
 }
 
 ///|
-pub fn StepResult::exit(code : Int) -> StepResult {
+pub fn StepResult::exit(code : Int32) -> StepResult {
   Exit(code)
 }
 
@@ -166,7 +167,8 @@ pub impl Show for ProcError with fn output(self, logger) {
 
 ///|
 /// File descriptor for process I/O
-pub struct Fd(Int) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Fd(Int32)
 
 ///|
 pub impl Show for Fd with fn output(self, logger) {
@@ -190,3 +192,6 @@ pub fn Fd::stdout() -> Fd {
 pub fn Fd::stderr() -> Fd {
   Fd(2)
 }
+
+///|
+pub extend ProcessState with Show::{to_string}

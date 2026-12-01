@@ -1,11 +1,15 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/moonix/ai/llm"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 
 // Errors
 pub suberror LlmError {
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
   ApiError(String)
   RateLimited
@@ -18,7 +22,7 @@ pub struct ChatRequest {
   messages : Array[Message]
   tools : Array[Tool]?
   tool_choice : String?
-  max_tokens : Int?
+  max_tokens : Int32?
   temperature : Double?
 }
 
@@ -30,7 +34,7 @@ pub struct ChatResponse {
 }
 
 pub struct Choice {
-  index : Int
+  index : Int32
   message : Message
   finish_reason : String
 }
@@ -43,11 +47,11 @@ pub struct FunctionCall {
 pub struct FunctionDef {
   name : String
   description : String
-  parameters : Json
+  parameters : @json.Json
 }
 
 pub struct LlmHttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 pub struct Message {
@@ -64,7 +68,7 @@ pub fn Message::user(String) -> Self
 pub struct OpenRouterClient {
   config : OpenRouterConfig
 }
-pub fn OpenRouterClient::chat(Self, Array[Message], LlmHttpHandler, tools? : Array[Tool]?, model? : String?, max_tokens? : Int?, temperature? : Double?) -> ChatResponse raise LlmError
+pub fn OpenRouterClient::chat(Self, Array[Message], LlmHttpHandler, tools? : Array[Tool]?, model? : String?, max_tokens? : Int32?, temperature? : Double?) -> ChatResponse raise LlmError
 pub fn OpenRouterClient::new(OpenRouterConfig) -> Self
 pub fn OpenRouterClient::simple_chat(Self, String, LlmHttpHandler, system? : String?, model? : String?) -> String raise LlmError
 
@@ -88,7 +92,7 @@ pub struct Tool {
   tool_type : String
   function : FunctionDef
 }
-pub fn Tool::function(String, String, Json) -> Self
+pub fn Tool::function(String, String, @json.Json) -> Self
 
 pub struct ToolCall {
   id : String
@@ -97,9 +101,9 @@ pub struct ToolCall {
 }
 
 pub struct Usage {
-  prompt_tokens : Int
-  completion_tokens : Int
-  total_tokens : Int
+  prompt_tokens : Int32
+  completion_tokens : Int32
+  total_tokens : Int32
 }
 
 // Type aliases

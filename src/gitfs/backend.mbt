@@ -98,3 +98,23 @@ pub impl @fs.FileSystemBackend for GitBackedFs with fn rm_rf(self, path) {
   @fs.FileSystemBackend::rm_rf(self.memfs, path)
   self.mark_dirty(path)
 }
+
+///|
+pub extend GitBackedFs with @fs.FileSystemBackend::{
+  read_file,
+  read_string,
+  exists,
+  is_file,
+  is_dir,
+  stat,
+  readdir,
+  write_file,
+  write_string,
+  mkdir,
+  mkdir_p,
+  remove,
+  rmdir,
+  rename,
+  copy_file,
+  rm_rf,
+}

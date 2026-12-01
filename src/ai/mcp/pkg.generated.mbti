@@ -1,50 +1,54 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/moonix/ai/mcp"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
-pub fn make_error_response(Int, Int, String) -> JsonRpcResponse
+pub fn make_error_response(Int32, Int32, String) -> JsonRpcResponse
 
-pub fn make_request(Int, String, Json?) -> JsonRpcRequest
+pub fn make_request(Int32, String, @json.Json?) -> JsonRpcRequest
 
-pub fn make_response(Int, Json) -> JsonRpcResponse
+pub fn make_response(Int32, @json.Json) -> JsonRpcResponse
 
 // Errors
 pub suberror McpClientError {
   NotInitialized
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
-  RpcError(Int, String)
+  RpcError(Int32, String)
   InvalidResponse(String)
 }
 
 // Types and methods
 pub struct HttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 pub(all) struct JsonRpcError {
-  code : Int
+  code : Int32
   message : String
-  data : Json?
+  data : @json.Json?
 }
 
 pub(all) struct JsonRpcRequest {
   jsonrpc : String
-  id : Int
+  id : Int32
   rpc_method : String
-  params : Json?
+  params : @json.Json?
 }
 
 pub(all) struct JsonRpcResponse {
   jsonrpc : String
-  id : Int
-  result : Json?
+  id : Int32
+  result : @json.Json?
   error : JsonRpcError?
 }
 
 pub(all) struct McpCallToolParams {
   name : String
-  arguments : Json?
+  arguments : @json.Json?
 }
 
 pub(all) struct McpCallToolResult {
@@ -54,12 +58,12 @@ pub(all) struct McpCallToolResult {
 
 pub struct McpClient {
   config : McpClientConfig
-  mut request_id : Int
+  mut request_id : Int32
   mut initialized : Bool
   mut server_capabilities : McpServerCapabilities?
   mut server_info : McpServerInfo?
 }
-pub fn McpClient::call_tool(Self, String, Json?, HttpHandler) -> McpCallToolResult raise McpClientError
+pub fn McpClient::call_tool(Self, String, @json.Json?, HttpHandler) -> McpCallToolResult raise McpClientError
 pub fn McpClient::get_server_capabilities(Self) -> McpServerCapabilities?
 pub fn McpClient::get_server_info(Self) -> McpServerInfo?
 pub fn McpClient::initialize(Self, HttpHandler) -> McpInitializeResult raise McpClientError
@@ -155,7 +159,7 @@ pub(all) struct McpServerInfo {
 pub(all) struct McpTool {
   name : String
   description : String
-  input_schema : Json
+  input_schema : @json.Json
 }
 
 // Type aliases

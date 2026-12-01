@@ -21,7 +21,7 @@ pub fn WasmExecContext::new(
   env : Array[(String, String)],
   cwd : String,
 ) -> WasmExecContext {
-  { stdin, args, env, cwd }
+  { stdin, args, env, cwd, }
 }
 
 ///|
@@ -39,12 +39,12 @@ pub(open) trait WasmRunner {
 /// Stub runner that always returns an error
 /// Used when no WASM runtime is available
 pub struct StubWasmRunner {
-  _placeholder : Int
+  _placeholder : Int32
 }
 
 ///|
 pub fn StubWasmRunner::new() -> StubWasmRunner {
-  { _placeholder: 0 }
+  { _placeholder: 0, }
 }
 
 ///|

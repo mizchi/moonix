@@ -142,9 +142,9 @@ pub impl @fs.FileSystemBackend for BitFsAdapter with fn stat(self, path) {
   let abs = @fs.normalize_path(path)
   if self.is_file(abs) {
     let data = self.read_file(abs)
-    @fs.FileStat::{ file_type: @fs.FileType::File, size: data.length() }
+    @fs.FileStat::{ file_type: @fs.FileType::File, size: data.length(), }
   } else if self.is_dir(abs) {
-    @fs.FileStat::{ file_type: @fs.FileType::Directory, size: 0 }
+    @fs.FileStat::{ file_type: @fs.FileType::Directory, size: 0, }
   } else {
     raise @fs.FsError::NotFound(path)
   }
@@ -169,7 +169,7 @@ pub impl @fs.FileSystemBackend for BitFsAdapter with fn readdir(self, path) {
     } else {
       @fs.FileType::File
     }
-    out.push(@fs.DirEntry::{ name, file_type })
+    out.push(@fs.DirEntry::{ name, file_type, })
   }
   out
 }
@@ -325,4 +325,24 @@ pub impl @fs.FileSystemBackend for BitFsAdapter with fn rm_rf(self, path) {
     self.rm_rf(child)
   }
   self.rmdir(abs)
+}
+
+///|
+pub extend BitFsAdapter with @fs.FileSystemBackend::{
+  read_file,
+  read_string,
+  exists,
+  is_file,
+  is_dir,
+  stat,
+  readdir,
+  write_file,
+  write_string,
+  mkdir,
+  mkdir_p,
+  remove,
+  rmdir,
+  rename,
+  copy_file,
+  rm_rf,
 }

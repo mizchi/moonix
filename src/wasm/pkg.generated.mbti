@@ -18,7 +18,7 @@ pub enum PluginConvention {
 }
 
 pub struct StubWasmRunner {
-  _placeholder : Int
+  _placeholder : Int32
 }
 pub fn StubWasmRunner::new() -> Self
 pub impl WasmRunner for StubWasmRunner
@@ -32,11 +32,11 @@ pub struct WasmExecContext {
 pub fn WasmExecContext::new(Bytes, Array[String], Array[(String, String)], String) -> Self
 
 pub struct WasmExecResult {
-  exit_code : Int
+  exit_code : Int32
   stdout : Bytes
   stderr : Bytes
 }
-pub fn WasmExecResult::error(Int, Bytes) -> Self
+pub fn WasmExecResult::error(Int32, Bytes) -> Self
 pub fn WasmExecResult::ok(Bytes) -> Self
 
 // Type aliases

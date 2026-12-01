@@ -4,17 +4,17 @@
 /// Network address
 pub struct NetAddr {
   host : String
-  port : Int
+  port : Int32
 }
 
 ///|
-pub fn NetAddr::new(host : String, port : Int) -> NetAddr {
-  { host, port }
+pub fn NetAddr::new(host : String, port : Int32) -> NetAddr {
+  { host, port, }
 }
 
 ///|
-pub fn NetAddr::localhost(port : Int) -> NetAddr {
-  { host: "127.0.0.1", port }
+pub fn NetAddr::localhost(port : Int32) -> NetAddr {
+  { host: "127.0.0.1", port, }
 }
 
 ///|
@@ -115,7 +115,7 @@ pub fn HttpRequest::new(
   headers : Array[(String, String)],
   body : Bytes,
 ) -> HttpRequest {
-  { http_method, path, headers, body }
+  { http_method, path, headers, body, }
 }
 
 ///|
@@ -126,25 +126,25 @@ pub fn HttpRequest::get_method(self : HttpRequest) -> HttpMethod {
 ///|
 /// HTTP Response
 pub struct HttpResponse {
-  status : Int
+  status : Int32
   status_text : String
   headers : Array[(String, String)]
   body : Bytes
 }
 
 ///|
-pub fn HttpResponse::new(status : Int, status_text : String) -> HttpResponse {
-  { status, status_text, headers: [], body: Bytes::new(0) }
+pub fn HttpResponse::new(status : Int32, status_text : String) -> HttpResponse {
+  { status, status_text, headers: [], body: Bytes::new(0), }
 }
 
 ///|
 pub fn HttpResponse::ok() -> HttpResponse {
-  { status: 200, status_text: "OK", headers: [], body: Bytes::new(0) }
+  { status: 200, status_text: "OK", headers: [], body: Bytes::new(0), }
 }
 
 ///|
 pub fn HttpResponse::not_found() -> HttpResponse {
-  { status: 404, status_text: "Not Found", headers: [], body: Bytes::new(0) }
+  { status: 404, status_text: "Not Found", headers: [], body: Bytes::new(0), }
 }
 
 ///|
@@ -161,7 +161,7 @@ pub fn HttpResponse::set_body_string(
   body : String,
 ) -> HttpResponse {
   let bytes = Bytes::makei(body.length(), fn(i) { body[i].to_int().to_byte() })
-  { ..self, body: bytes }
+  { ..self, body: bytes, }
 }
 
 ///|

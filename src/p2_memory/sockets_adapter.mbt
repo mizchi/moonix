@@ -1,11 +1,11 @@
 ///|
 pub struct SocketsAdapter {
-  _unused : Int
+  _unused : Int32
 }
 
 ///|
 pub fn SocketsAdapter::new() -> SocketsAdapter {
-  { _unused: 0 }
+  { _unused: 0, }
 }
 
 ///|

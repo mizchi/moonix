@@ -20,19 +20,19 @@ pub impl @p3.WasiClocksSystemClockAdapter for ClocksAdapter with fn now(self) {
 pub impl @p3.WasiClocksSystemClockAdapter for ClocksAdapter with fn get_resolution(
   _self,
 ) {
-  Ok(p3_duration_from_u64(1UL))
+  Ok(1UL)
 }
 
 ///|
 pub impl @p3.WasiClocksMonotonicClockAdapter for ClocksAdapter with fn now(self) {
-  Ok(p3_mark_from_u64(self.kernel.monotonic_ns))
+  Ok(self.kernel.monotonic_ns)
 }
 
 ///|
 pub impl @p3.WasiClocksMonotonicClockAdapter for ClocksAdapter with fn get_resolution(
   _self,
 ) {
-  Ok(p3_duration_from_u64(1UL))
+  Ok(1UL)
 }
 
 ///|

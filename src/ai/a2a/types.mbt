@@ -130,7 +130,7 @@ pub(all) struct TaskSendResponse {
 /// Task get request
 pub(all) struct TaskGetRequest {
   task_id : String
-  history_length : Int?
+  history_length : Int32?
 }
 
 ///|
@@ -211,7 +211,7 @@ pub fn AgentCapabilities::default() -> AgentCapabilities {
 ///|
 /// Create a text message
 pub fn Message::text(role : String, text : String) -> Message {
-  { role, parts: [Text(text)] }
+  { role, parts: [Text(text)], }
 }
 
 ///|
@@ -229,5 +229,5 @@ pub fn Message::agent_text(text : String) -> Message {
 ///|
 /// Create initial task state
 pub fn TaskState::initial(task_id : String) -> TaskState {
-  { task_id, status: Submitted, message: None, artifacts: [], history: [] }
+  { task_id, status: Submitted, message: None, artifacts: [], history: [], }
 }

@@ -1,18 +1,21 @@
 ///|
 pub struct HttpAdapter {
   kernel : Kernel
-  mut current_fields : Int
-  mut current_request : Int
-  mut current_response : Int
+  mut current_fields : Int32
+  mut current_request : Int32
+  mut current_response : Int32
 }
 
 ///|
 pub fn HttpAdapter::new(kernel : Kernel) -> HttpAdapter {
-  { kernel, current_fields: 0, current_request: 0, current_response: 0 }
+  { kernel, current_fields: 0, current_request: 0, current_response: 0, }
 }
 
 ///|
-fn fields_to_pairs(kernel : Kernel, fields_id : Int) -> Array[(String, Bytes)] {
+fn fields_to_pairs(
+  kernel : Kernel,
+  fields_id : Int32,
+) -> Array[(String, Bytes)] {
   match kernel.http_fields.get(fields_id) {
     None => []
     Some(fs) => {
@@ -28,7 +31,7 @@ fn fields_to_pairs(kernel : Kernel, fields_id : Int) -> Array[(String, Bytes)] {
 }
 
 ///|
-fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int {
+fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int32 {
   let entries : Map[String, Array[Bytes]] = Map([])
   for pair in pairs {
     let (name, value) = pair
@@ -46,7 +49,7 @@ fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int {
 pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_constructor(
   self,
 ) {
-  let id = self.kernel.alloc_fields({ entries: {} })
+  let id = self.kernel.alloc_fields({ entries: {}, })
   self.current_fields = id
   Ok(())
 }
@@ -94,12 +97,12 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_get(self, name)
   match self.kernel.http_fields.get(id) {
     None => Ok([])
     Some(fs) =>
-      match fs.entries.get(p3_field_name_to_string(name)) {
+      match fs.entries.get(name) {
         None => Ok([])
         Some(values) => {
           let result : Array[@p3.HttpTypesFieldValue] = []
           for v in values {
-            result.push(p3_field_value_from_bytes(v))
+            result.push(v)
           }
           Ok(result)
         }
@@ -112,7 +115,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_has(self, name)
   let id = self.current_fields
   match self.kernel.http_fields.get(id) {
     None => Ok(false)
-    Some(fs) => Ok(fs.entries.contains(p3_field_name_to_string(name)))
+    Some(fs) => Ok(fs.entries.contains(name))
   }
 }
 
@@ -128,9 +131,9 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_set(
     Some(fs) => {
       let arr : Array[Bytes] = []
       for v in values {
-        arr.push(p3_field_value_to_bytes(v))
+        arr.push(v)
       }
-      fs.entries[p3_field_name_to_string(name)] = arr
+      fs.entries[name] = arr
       Ok(())
     }
   }
@@ -145,7 +148,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_delete(
   match self.kernel.http_fields.get(id) {
     None => Ok(())
     Some(fs) => {
-      fs.entries.remove(p3_field_name_to_string(name))
+      fs.entries.remove(name)
       Ok(())
     }
   }
@@ -160,14 +163,14 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_get_and_delete(
   match self.kernel.http_fields.get(id) {
     None => Ok([])
     Some(fs) =>
-      match fs.entries.get(p3_field_name_to_string(name)) {
+      match fs.entries.get(name) {
         None => Ok([])
         Some(values) => {
           let result : Array[@p3.HttpTypesFieldValue] = []
           for v in values {
-            result.push(p3_field_value_from_bytes(v))
+            result.push(v)
           }
-          fs.entries.remove(p3_field_name_to_string(name))
+          fs.entries.remove(name)
           Ok(result)
         }
       }
@@ -184,15 +187,13 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_append(
   match self.kernel.http_fields.get(id) {
     None => Ok(())
     Some(fs) =>
-      match fs.entries.get(p3_field_name_to_string(name)) {
+      match fs.entries.get(name) {
         Some(arr) => {
-          arr.push(p3_field_value_to_bytes(value))
+          arr.push(value)
           Ok(())
         }
         None => {
-          fs.entries[p3_field_name_to_string(name)] = [
-            p3_field_value_to_bytes(value),
-          ]
+          fs.entries[name] = [value]
           Ok(())
         }
       }
@@ -230,7 +231,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_clone(self) {
   let id = self.current_fields
   match self.kernel.http_fields.get(id) {
     None => {
-      let new_id = self.kernel.alloc_fields({ entries: {} })
+      let new_id = self.kernel.alloc_fields({ entries: {}, })
       Ok(@p3.HttpTypesFields(new_id))
     }
     Some(fs) => {
@@ -242,7 +243,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn fields_clone(self) {
         }
         new_entries[name] = cloned
       })
-      let new_id = self.kernel.alloc_fields({ entries: new_entries })
+      let new_id = self.kernel.alloc_fields({ entries: new_entries, })
       Ok(@p3.HttpTypesFields(new_id))
     }
   }
@@ -267,7 +268,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn request_new(
     path: "/",
     scheme: Some("https"),
     authority: None,
-    headers_id: p3_headers_to_int(headers),
+    headers_id: headers.0,
     body: body_data,
   })
   self.current_request = req_id
@@ -407,7 +408,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn request_get_headers(
 ) {
   match self.kernel.http_requests.get(self.current_request) {
     None => Err(@p3.WasiError::NotImplemented("HttpTypes.request_get_headers"))
-    Some(req) => Ok(p3_headers_from_int(req.headers_id))
+    Some(req) => Ok(@p3.HttpTypesFields(req.headers_id))
   }
 }
 
@@ -500,7 +501,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn response_new(
   }
   let resp_id = self.kernel.alloc_response({
     status: 200,
-    headers_id: p3_headers_to_int(headers),
+    headers_id: headers.0,
     body: body_data,
   })
   self.current_response = resp_id
@@ -519,7 +520,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn response_get_status_co
   match self.kernel.http_responses.get(self.current_response) {
     None =>
       Err(@p3.WasiError::NotImplemented("HttpTypes.response_get_status_code"))
-    Some(resp) => Ok(p3_status_code_from_int(resp.status))
+    Some(resp) => Ok(resp.status.to_uint())
   }
 }
 
@@ -532,7 +533,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn response_set_status_co
     None =>
       Err(@p3.WasiError::NotImplemented("HttpTypes.response_set_status_code"))
     Some(resp) => {
-      resp.status = p3_status_code_to_int(status)
+      resp.status = status.to_int()
       Ok(())
     }
   }
@@ -544,7 +545,7 @@ pub impl @p3.WasiHttpTypesAdapter for HttpAdapter with fn response_get_headers(
 ) {
   match self.kernel.http_responses.get(self.current_response) {
     None => Err(@p3.WasiError::NotImplemented("HttpTypes.response_get_headers"))
-    Some(resp) => Ok(p3_headers_from_int(resp.headers_id))
+    Some(resp) => Ok(@p3.HttpTypesFields(resp.headers_id))
   }
 }
 

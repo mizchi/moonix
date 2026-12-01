@@ -50,7 +50,7 @@ pub struct Agent {
   /// Active exploration branches
   branches : Array[ExplorationBranch]
   /// Total tokens used
-  mut total_tokens : Int
+  mut total_tokens : Int32
 }
 
 ///|
@@ -60,7 +60,7 @@ pub fn Agent::new(
   llm : @llm.OpenRouterClient,
   llm_handler : @llm.LlmHttpHandler,
   goal : CompositeGoal,
-  config? : AgentConfig = AgentConfig::default(),
+  config~ : AgentConfig = AgentConfig::default(),
 ) -> Agent {
   {
     runtime,
@@ -68,7 +68,7 @@ pub fn Agent::new(
     llm_handler,
     goal,
     config,
-    state: { step: 0, history: [], branch: None, checkpoint: None },
+    state: { step: 0, history: [], branch: None, checkpoint: None, },
     branches: [],
     total_tokens: 0,
   }
@@ -213,7 +213,7 @@ fn Agent::think(self : Agent) -> Thought raise AgentError {
     Some(calls) if calls.length() > 0 => {
       let call = calls[0]
       let action = parse_tool_call(call)
-      { observation, reasoning: msg.content, action, confidence: 0.8 }
+      { observation, reasoning: msg.content, action, confidence: 0.8, }
     }
     _ =>
       // No tool call, parse from content
@@ -566,7 +566,7 @@ pub fn Agent::run_parallel(
 /// Run one step for a branch
 fn Agent::run_one_step(
   self : Agent,
-  branch_idx : Int,
+  branch_idx : Int32,
 ) -> GoalStatus raise AgentError {
   let branch = self.branches[branch_idx]
 
