@@ -1,11 +1,15 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/moonix/ai/a2a"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 
 // Errors
 pub suberror A2AClientError {
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
   TaskNotFound(String)
   InvalidResponse(String)
@@ -26,7 +30,7 @@ pub fn A2AClient::new(String) -> Self
 pub fn A2AClient::send_task(Self, TaskSendRequest, A2AHttpHandler) -> TaskSendResponse raise A2AClientError
 
 pub struct A2AHttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 pub(all) struct AgentAuth {
@@ -87,7 +91,7 @@ pub fn Message::user_text(String) -> Self
 pub(all) enum MessagePart {
   Text(String)
   File(mime_type~ : String, data~ : String, name~ : String?)
-  Data(mime_type~ : String, data~ : Json)
+  Data(mime_type~ : String, data~ : @json.Json)
 }
 
 pub(all) struct PushConfig {
@@ -107,7 +111,7 @@ pub(all) struct TaskCancelResponse {
 
 pub(all) struct TaskGetRequest {
   task_id : String
-  history_length : Int?
+  history_length : Int32?
 }
 
 pub(all) struct TaskHistoryEntry {

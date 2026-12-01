@@ -31,7 +31,7 @@ pub fn GitBackedFs::snapshot(
 
   // Clear dirty tracking
   self.clear_dirty()
-  { commit_id, message, timestamp }
+  { commit_id, message, timestamp, }
 }
 
 ///|
@@ -187,11 +187,11 @@ pub fn GitBackedFs::get_head(self : GitBackedFs) -> @object.ObjectId? {
 /// Get commit history
 pub fn GitBackedFs::history(
   self : GitBackedFs,
-  max_count? : Int = 100,
+  max_count~ : Int32 = 100,
 ) -> Array[SnapshotId] raise @types.GitError {
   let log_entries = @lib.log_head(self, self.git_dir, max_count~)
   log_entries.map(fn(entry) {
-    { commit_id: entry.id, message: entry.message, timestamp: entry.timestamp }
+    { commit_id: entry.id, message: entry.message, timestamp: entry.timestamp, }
   })
 }
 

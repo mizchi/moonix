@@ -2,12 +2,12 @@
 /// Shell parser - parses tokens into AST
 pub struct Parser {
   tokens : Array[Token]
-  mut pos : Int
+  mut pos : Int32
 }
 
 ///|
 pub fn Parser::new(tokens : Array[Token]) -> Parser {
-  { tokens, pos: 0 }
+  { tokens, pos: 0, }
 }
 
 ///|
@@ -15,7 +15,7 @@ pub fn Parser::new(tokens : Array[Token]) -> Parser {
 pub fn parse(input : String) -> Command raise ParseError {
   let lexer = Lexer::new(input)
   let tokens = lexer.tokenize() catch {
-    e => raise ParseError::LexError(e.to_string())
+    e => raise ParseError::LexError(Show::to_string(e))
   }
   let parser = Parser::new(tokens)
   parser.parse_command()
@@ -26,7 +26,7 @@ pub fn parse(input : String) -> Command raise ParseError {
 pub fn parse_list(input : String) -> CommandList raise ParseError {
   let lexer = Lexer::new(input)
   let tokens = lexer.tokenize() catch {
-    e => raise ParseError::LexError(e.to_string())
+    e => raise ParseError::LexError(Show::to_string(e))
   }
   let parser = Parser::new(tokens)
   parser.parse_command_list()
@@ -69,8 +69,8 @@ fn Parser::expect(
     self.advance()
   } else {
     raise ParseError::UnexpectedToken(
-      tok.kind.to_string(),
-      expected.to_string(),
+      Show::to_string(tok.kind),
+      Show::to_string(expected),
       tok.line,
       tok.col,
     )
@@ -255,7 +255,7 @@ fn Parser::parse_redirect(self : Parser) -> Redirect raise ParseError {
     Clobber => RedirectKind::Clobber
     _ =>
       raise ParseError::UnexpectedToken(
-        tok.kind.to_string(),
+        Show::to_string(tok.kind),
         "redirection".to_string(),
         tok.line,
         tok.col,
@@ -270,7 +270,7 @@ fn Parser::parse_redirect(self : Parser) -> Redirect raise ParseError {
     }
     _ => raise ParseError::ExpectedWord(self.peek().line, self.peek().col)
   }
-  { kind, fd: None, target }
+  { kind, fd: None, target, }
 }
 
 ///|
@@ -333,7 +333,7 @@ fn Parser::parse_if(self : Parser) -> Command raise ParseError {
   }
   self.skip_newlines()
   let _ = self.expect(Fi)
-  IfCmd({ condition, then_body, elif_parts, else_body })
+  IfCmd({ condition, then_body, elif_parts, else_body, })
 }
 
 ///|
@@ -528,8 +528,8 @@ fn token_kind_matches(actual : TokenKind, expected : TokenKind) -> Bool {
 /// Parser errors
 pub suberror ParseError {
   LexError(String)
-  UnexpectedToken(String, String, Int, Int) // got, expected, line, col
-  ExpectedWord(Int, Int)
+  UnexpectedToken(String, String, Int32, Int32) // got, expected, line, col
+  ExpectedWord(Int32, Int32)
   UnexpectedEof
 }
 

@@ -4,32 +4,32 @@
 ///|
 /// Semaphore
 pub struct Semaphore {
-  id : Int
-  mut count : Int
+  id : Int32
+  mut count : Int32
   waiters : Array[Pid] // Processes waiting on this semaphore
 }
 
 ///|
 /// Global semaphore ID counter
-let next_sem_id : Ref[Int] = { val: 1 }
+let next_sem_id : Ref[Int32] = { val: 1, }
 
 ///|
 /// Create new semaphore with initial count
-pub fn Semaphore::new(initial : Int) -> Semaphore {
+pub fn Semaphore::new(initial : Int32) -> Semaphore {
   let id = next_sem_id.val
   next_sem_id.val += 1
-  { id, count: initial, waiters: [] }
+  { id, count: initial, waiters: [], }
 }
 
 ///|
 /// Get semaphore ID
-pub fn Semaphore::get_id(self : Semaphore) -> Int {
+pub fn Semaphore::get_id(self : Semaphore) -> Int32 {
   self.id
 }
 
 ///|
 /// Get current count
-pub fn Semaphore::get_count(self : Semaphore) -> Int {
+pub fn Semaphore::get_count(self : Semaphore) -> Int32 {
   self.count
 }
 
@@ -81,7 +81,7 @@ pub fn Semaphore::has_waiters(self : Semaphore) -> Bool {
 
 ///|
 /// Get number of waiters
-pub fn Semaphore::waiter_count(self : Semaphore) -> Int {
+pub fn Semaphore::waiter_count(self : Semaphore) -> Int32 {
   self.waiters.length()
 }
 
@@ -108,7 +108,7 @@ pub struct Mutex {
 
 ///|
 pub fn Mutex::new() -> Mutex {
-  { sem: Semaphore::new(1), owner: None }
+  { sem: Semaphore::new(1), owner: None, }
 }
 
 ///|
@@ -154,18 +154,18 @@ pub fn Mutex::get_owner(self : Mutex) -> Pid? {
 ///|
 /// Condition variable for waiting on conditions
 pub struct CondVar {
-  id : Int
+  id : Int32
   waiters : Array[Pid]
 }
 
 ///|
-let next_condvar_id : Ref[Int] = { val: 1 }
+let next_condvar_id : Ref[Int32] = { val: 1, }
 
 ///|
 pub fn CondVar::new() -> CondVar {
   let id = next_condvar_id.val
   next_condvar_id.val += 1
-  { id, waiters: [] }
+  { id, waiters: [], }
 }
 
 ///|
@@ -206,6 +206,6 @@ pub fn CondVar::broadcast(self : CondVar) -> Array[Pid] {
 
 ///|
 /// Get ID
-pub fn CondVar::get_id(self : CondVar) -> Int {
+pub fn CondVar::get_id(self : CondVar) -> Int32 {
   self.id
 }

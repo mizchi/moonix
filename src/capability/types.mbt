@@ -14,7 +14,7 @@ pub(all) struct HostPattern {
   /// Host pattern (e.g., "*.example.com", "api.github.com")
   pattern : String
   /// Optional port restriction (None = any port)
-  port : Int?
+  port : Int32?
 }
 
 ///|
@@ -28,7 +28,7 @@ pub enum Capability {
 
   // Network capabilities
   NetConnect(HostPattern) // Connect to specific hosts
-  NetListen(Int) // Listen on specific port
+  NetListen(Int32) // Listen on specific port
 
   // MCP capabilities
   McpCall(Array[String]) // Call specific MCP tools
@@ -55,19 +55,19 @@ pub enum Capability {
 ///|
 /// Create a read capability for a path pattern
 pub fn Capability::fs_read(pattern : String) -> Capability {
-  FsRead({ pattern, allow: true })
+  FsRead({ pattern, allow: true, })
 }
 
 ///|
 /// Create a write capability for a path pattern
 pub fn Capability::fs_write(pattern : String) -> Capability {
-  FsWrite({ pattern, allow: true })
+  FsWrite({ pattern, allow: true, })
 }
 
 ///|
 /// Create a network connect capability
-pub fn Capability::net_connect(host : String, port : Int?) -> Capability {
-  NetConnect({ pattern: host, port })
+pub fn Capability::net_connect(host : String, port : Int32?) -> Capability {
+  NetConnect({ pattern: host, port, })
 }
 
 ///|

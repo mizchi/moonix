@@ -20,7 +20,7 @@ pub impl @p2.WasiClocksWallClockAdapter for ClocksAdapter with fn now(self) {
 pub impl @p2.WasiClocksWallClockAdapter for ClocksAdapter with fn resolution(
   _self,
 ) {
-  Ok(@p2.ClocksWallClockDatetime::{ seconds: 0UL, nanoseconds: 1 })
+  Ok(@p2.ClocksWallClockDatetime::{ seconds: 0UL, nanoseconds: 1, })
 }
 
 ///|

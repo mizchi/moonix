@@ -6,7 +6,7 @@ pub struct EffectLog {
   /// All recorded effects
   mut entries : Array[EffectEntry]
   /// Current sequence number
-  mut seq : Int
+  mut seq : Int32
   /// Timestamp provider (for testing)
   mut timestamp_provider : () -> Int64
   /// Current parent snapshot (git commit)
@@ -53,7 +53,7 @@ fn EffectLog::get_timestamp(self : EffectLog) -> Int64 {
 pub fn EffectLog::record(
   self : EffectLog,
   kind : EffectKind,
-  duration_ns? : Int64 = 0L,
+  duration_ns~ : Int64 = 0L,
 ) -> EffectEntry {
   let timestamp = self.get_timestamp()
   let entry = EffectEntry::new(
@@ -74,10 +74,10 @@ pub fn EffectLog::record_http(
   self : EffectLog,
   http_method : String,
   url : String,
-  status : Int?,
+  status : Int32?,
   request_body : Bytes?,
   response_body : Bytes?,
-  duration_ns? : Int64 = 0L,
+  duration_ns~ : Int64 = 0L,
 ) -> EffectEntry {
   let data : HttpEffectData = {
     http_method,
@@ -96,9 +96,9 @@ pub fn EffectLog::record_mcp(
   tool : String,
   input : String?,
   output : String?,
-  duration_ns? : Int64 = 0L,
+  duration_ns~ : Int64 = 0L,
 ) -> EffectEntry {
-  let data : McpEffectData = { tool, input, output }
+  let data : McpEffectData = { tool, input, output, }
   self.record(McpToolCall(data), duration_ns~)
 }
 
@@ -110,9 +110,9 @@ pub fn EffectLog::record_a2a(
   task_id : String,
   message_type : String,
   payload : String?,
-  duration_ns? : Int64 = 0L,
+  duration_ns~ : Int64 = 0L,
 ) -> EffectEntry {
-  let data : A2AEffectData = { agent, task_id, message_type, payload }
+  let data : A2AEffectData = { agent, task_id, message_type, payload, }
   self.record(A2AMessage(data), duration_ns~)
 }
 
@@ -134,8 +134,8 @@ pub fn EffectLog::record_process(
   self : EffectLog,
   cmd : String,
   args : Array[String],
-  exit_code : Int?,
-  duration_ns? : Int64 = 0L,
+  exit_code : Int32?,
+  duration_ns~ : Int64 = 0L,
 ) -> EffectEntry {
   self.record(ProcessSpawn(cmd, args, exit_code), duration_ns~)
 }
@@ -148,7 +148,7 @@ pub fn EffectLog::get_entries(self : EffectLog) -> Array[EffectEntry] {
 
 ///|
 /// Get entry count
-pub fn EffectLog::length(self : EffectLog) -> Int {
+pub fn EffectLog::length(self : EffectLog) -> Int32 {
   self.entries.length()
 }
 
@@ -157,7 +157,7 @@ pub fn EffectLog::length(self : EffectLog) -> Int {
 /// This returns all effects logged since the given head position
 pub fn EffectLog::entries_after(
   self : EffectLog,
-  head_pos : Int,
+  head_pos : Int32,
 ) -> Array[EffectEntry] {
   let result : Array[EffectEntry] = []
   for entry in self.entries {
@@ -235,6 +235,6 @@ pub fn EffectLog::clear(self : EffectLog) -> Unit {
 
 ///|
 /// Get the current head position (sequence number)
-pub fn EffectLog::head(self : EffectLog) -> Int {
+pub fn EffectLog::head(self : EffectLog) -> Int32 {
   self.seq
 }

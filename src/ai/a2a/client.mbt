@@ -3,13 +3,13 @@
 ///|
 /// HTTP transport handler type (same as MCP)
 pub struct A2AHttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 ///|
 /// A2A Client error
 pub suberror A2AClientError {
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
   TaskNotFound(String)
   InvalidResponse(String)
@@ -59,7 +59,7 @@ fn build_json_string(s : String) -> String {
 ///|
 /// Create new A2A client for a specific agent
 pub fn A2AClient::new(endpoint : String) -> A2AClient {
-  { agent_card: None, endpoint }
+  { agent_card: None, endpoint, }
 }
 
 ///|
@@ -164,7 +164,7 @@ fn parse_agent_card(json : Json) -> AgentCard raise A2AClientError {
             Some(String(s)) => Some(s)
             _ => None
           }
-          Some({ auth_type, credentials_url: creds_url })
+          Some({ auth_type, credentials_url: creds_url, })
         }
         _ => None
       }
@@ -267,7 +267,7 @@ pub fn A2AClient::cancel_task(
         Some(String(s)) => Some(s)
         _ => None
       }
-      { task_id: tid, cancelled, message }
+      { task_id: tid, cancelled, message, }
     }
     _ => raise InvalidResponse("expected object for cancel response")
   }
@@ -360,7 +360,7 @@ fn parse_task_send_response(
         Some(state_json) => parse_task_state(state_json)
         _ => TaskState::initial(task_id)
       }
-      { task_id, state }
+      { task_id, state, }
     }
     _ => raise InvalidResponse("expected object for task send response")
   }
@@ -409,7 +409,7 @@ fn parse_task_state(json : Json) -> TaskState raise A2AClientError {
           }
         _ => ()
       }
-      { task_id, status, message, artifacts, history }
+      { task_id, status, message, artifacts, history, }
     }
     _ => raise InvalidResponse("expected object for task state")
   }
@@ -445,7 +445,7 @@ fn parse_artifact(json : Json) -> Artifact? {
           }
         _ => return None
       }
-      Some({ artifact_type, mime_type, name, content })
+      Some({ artifact_type, mime_type, name, content, })
     }
     _ => None
   }
@@ -472,7 +472,7 @@ fn parse_history_entry(json : Json) -> TaskHistoryEntry? {
         Some(String(s)) => Some(s)
         _ => None
       }
-      Some({ timestamp, status, message })
+      Some({ timestamp, status, message, })
     }
     _ => None
   }

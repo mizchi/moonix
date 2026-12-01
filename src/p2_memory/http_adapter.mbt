@@ -1,15 +1,15 @@
 ///|
 pub struct HttpAdapter {
   kernel : Kernel
-  mut current_fields : Int
-  mut current_outgoing_request : Int
-  mut current_incoming_response : Int
-  current_incoming_request : Int
-  mut current_outgoing_response : Int
-  mut current_outgoing_body : Int
-  mut current_incoming_body : Int
-  mut current_future : Int
-  current_response_outparam : Int
+  mut current_fields : Int32
+  mut current_outgoing_request : Int32
+  mut current_incoming_response : Int32
+  current_incoming_request : Int32
+  mut current_outgoing_response : Int32
+  mut current_outgoing_body : Int32
+  mut current_incoming_body : Int32
+  mut current_future : Int32
+  current_response_outparam : Int32
 }
 
 ///|
@@ -29,7 +29,10 @@ pub fn HttpAdapter::new(kernel : Kernel) -> HttpAdapter {
 }
 
 ///|
-fn fields_to_pairs(kernel : Kernel, fields_id : Int) -> Array[(String, Bytes)] {
+fn fields_to_pairs(
+  kernel : Kernel,
+  fields_id : Int32,
+) -> Array[(String, Bytes)] {
   match kernel.http_fields.get(fields_id) {
     None => []
     Some(fs) => {
@@ -45,7 +48,7 @@ fn fields_to_pairs(kernel : Kernel, fields_id : Int) -> Array[(String, Bytes)] {
 }
 
 ///|
-fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int {
+fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int32 {
   let entries : Map[String, Array[Bytes]] = Map([])
   for pair in pairs {
     let (name, value) = pair
@@ -63,7 +66,7 @@ fn pairs_to_fields(kernel : Kernel, pairs : Array[(String, Bytes)]) -> Int {
 pub impl @p2.WasiHttpTypesAdapter for HttpAdapter with fn fields_constructor(
   self,
 ) {
-  let id = self.kernel.alloc_fields({ entries: {} })
+  let id = self.kernel.alloc_fields({ entries: {}, })
   self.current_fields = id
   Ok(())
 }
@@ -186,7 +189,7 @@ pub impl @p2.WasiHttpTypesAdapter for HttpAdapter with fn fields_clone(self) {
   let id = self.current_fields
   match self.kernel.http_fields.get(id) {
     None => {
-      let new_id = self.kernel.alloc_fields({ entries: {} })
+      let new_id = self.kernel.alloc_fields({ entries: {}, })
       Ok(@p2.HttpTypesFields(new_id))
     }
     Some(fs) => {
@@ -198,7 +201,7 @@ pub impl @p2.WasiHttpTypesAdapter for HttpAdapter with fn fields_clone(self) {
         }
         new_entries[name] = cloned
       })
-      let new_id = self.kernel.alloc_fields({ entries: new_entries })
+      let new_id = self.kernel.alloc_fields({ entries: new_entries, })
       Ok(@p2.HttpTypesFields(new_id))
     }
   }
@@ -633,7 +636,7 @@ pub impl @p2.WasiHttpOutgoingHandlerAdapter for HttpAdapter with fn handle(
         body_data: resp_body,
       })
       // Build future (immediately resolved)
-      let future_id = self.kernel.alloc_future({ response_id: Some(resp_id) })
+      let future_id = self.kernel.alloc_future({ response_id: Some(resp_id), })
       self.current_future = future_id
       Ok(@p2.HttpOutgoingHandlerFutureIncomingResponse(future_id))
     }

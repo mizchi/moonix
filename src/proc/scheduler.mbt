@@ -3,16 +3,16 @@
 ///|
 /// Process table
 pub struct Scheduler {
-  processes : Map[Int, Process]
+  processes : Map[Int32, Process]
   mut current : Pid?
   ready_queue : Array[Pid]
-  semaphores : Map[Int, Semaphore]
-  mut tick : Int
+  semaphores : Map[Int32, Semaphore]
+  mut tick : Int32
 }
 
 ///|
 pub fn Scheduler::new() -> Scheduler {
-  { processes: {}, current: None, ready_queue: [], semaphores: {}, tick: 0 }
+  { processes: {}, current: None, ready_queue: [], semaphores: {}, tick: 0, }
 }
 
 ///|
@@ -69,7 +69,7 @@ pub fn Scheduler::kill(
 
 ///|
 /// Wait for a process to finish
-pub fn Scheduler::waitpid(self : Scheduler, pid : Pid) -> Int? {
+pub fn Scheduler::waitpid(self : Scheduler, pid : Pid) -> Int32? {
   let Pid(p) = pid
   match self.processes.get(p) {
     Some(proc) =>
@@ -83,7 +83,7 @@ pub fn Scheduler::waitpid(self : Scheduler, pid : Pid) -> Int? {
 
 ///|
 /// Reap a zombie process
-pub fn Scheduler::reap(self : Scheduler, pid : Pid) -> Int raise ProcError {
+pub fn Scheduler::reap(self : Scheduler, pid : Pid) -> Int32 raise ProcError {
   let Pid(p) = pid
   match self.processes.get(p) {
     Some(proc) =>
@@ -121,7 +121,7 @@ pub fn Scheduler::register_semaphore(self : Scheduler, sem : Semaphore) -> Unit 
 
 ///|
 /// Get a semaphore
-pub fn Scheduler::get_semaphore(self : Scheduler, id : Int) -> Semaphore? {
+pub fn Scheduler::get_semaphore(self : Scheduler, id : Int32) -> Semaphore? {
   self.semaphores.get(id)
 }
 
@@ -263,7 +263,7 @@ fn Scheduler::wake_waiters_for(self : Scheduler, finished_pid : Pid) -> Unit {
 
 ///|
 /// Release a semaphore and wake blocked processes
-pub fn Scheduler::release_semaphore(self : Scheduler, sem_id : Int) -> Unit {
+pub fn Scheduler::release_semaphore(self : Scheduler, sem_id : Int32) -> Unit {
   match self.semaphores.get(sem_id) {
     Some(sem) =>
       match sem.release() {
@@ -318,7 +318,7 @@ pub fn Scheduler::run(self : Scheduler) -> Unit {
 
 ///|
 /// Run for at most N ticks
-pub fn Scheduler::run_n(self : Scheduler, max_ticks : Int) -> Int {
+pub fn Scheduler::run_n(self : Scheduler, max_ticks : Int32) -> Int32 {
   let mut count = 0
   while count < max_ticks && self.tick() {
     count += 1
@@ -328,19 +328,19 @@ pub fn Scheduler::run_n(self : Scheduler, max_ticks : Int) -> Int {
 
 ///|
 /// Get current tick count
-pub fn Scheduler::get_tick(self : Scheduler) -> Int {
+pub fn Scheduler::get_tick(self : Scheduler) -> Int32 {
   self.tick
 }
 
 ///|
 /// Get number of processes
-pub fn Scheduler::process_count(self : Scheduler) -> Int {
+pub fn Scheduler::process_count(self : Scheduler) -> Int32 {
   self.processes.length()
 }
 
 ///|
 /// Get ready queue length
-pub fn Scheduler::ready_count(self : Scheduler) -> Int {
+pub fn Scheduler::ready_count(self : Scheduler) -> Int32 {
   self.ready_queue.length()
 }
 

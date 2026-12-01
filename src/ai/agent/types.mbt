@@ -65,7 +65,7 @@ pub struct Thought {
 /// Agent state
 pub struct AgentState {
   /// Current step number
-  mut step : Int
+  mut step : Int32
   /// History of thoughts
   history : Array[Thought]
   /// Current branch name
@@ -97,9 +97,9 @@ pub enum BranchStatus {
 /// Agent configuration
 pub struct AgentConfig {
   /// Maximum steps before timeout
-  max_steps : Int
+  max_steps : Int32
   /// Maximum parallel explorations
-  max_branches : Int
+  max_branches : Int32
   /// LLM model to use
   model : String
   /// System prompt
@@ -114,8 +114,8 @@ pub struct AgentResult {
   status : GoalStatus
   final_state : AgentState
   branches : Array[ExplorationBranch]
-  total_steps : Int
-  total_tokens : Int
+  total_steps : Int32
+  total_tokens : Int32
 }
 
 ///|
@@ -211,7 +211,7 @@ pub fn Goal::new(
   description : String,
   check : (@runtime.AgentRuntime) -> Bool,
 ) -> Goal {
-  { name, description, check }
+  { name, description, check, }
 }
 
 ///|
@@ -253,7 +253,7 @@ pub fn Goal::custom(
   description : String,
   check : (@runtime.AgentRuntime) -> Bool,
 ) -> Goal {
-  { name, description, check }
+  { name, description, check, }
 }
 
 ///|

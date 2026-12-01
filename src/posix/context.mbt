@@ -2,7 +2,7 @@
 
 ///|
 /// Helper: copy bytes slice
-fn bytes_slice(data : Bytes, start : Int, end : Int) -> Bytes {
+fn bytes_slice(data : Bytes, start : Int32, end : Int32) -> Bytes {
   let len = end - start
   if len <= 0 {
     return b""
@@ -21,7 +21,7 @@ fn bytes_concat(a : Bytes, b : Bytes) -> Bytes {
 struct FileHandle {
   path : String
   flags : OpenFlags
-  mut position : Int
+  mut position : Int32
 }
 
 ///|
@@ -35,8 +35,8 @@ pub(all) enum StdStream {
 ///|
 /// Standard stream handler
 pub(open) trait StdStreamHandler {
-  fn read(Self, StdStream, Int) -> Bytes
-  fn write(Self, StdStream, Bytes) -> Int
+  fn read(Self, StdStream, Int32) -> Bytes
+  fn write(Self, StdStream, Bytes) -> Int32
 }
 
 ///|
@@ -45,7 +45,7 @@ pub struct NullStreamHandler {}
 
 ///|
 pub fn NullStreamHandler::new() -> NullStreamHandler {
-  NullStreamHandler::{  }
+  NullStreamHandler::{ }
 }
 
 ///|
@@ -72,19 +72,19 @@ pub struct BufferedStreamHandler {
   mut stdout : Bytes
   mut stderr : Bytes
   stdin : Bytes
-  mut stdin_pos : Int
+  mut stdin_pos : Int32
 }
 
 ///|
 pub fn BufferedStreamHandler::new() -> BufferedStreamHandler {
-  { stdout: b"", stderr: b"", stdin: b"", stdin_pos: 0 }
+  { stdout: b"", stderr: b"", stdin: b"", stdin_pos: 0, }
 }
 
 ///|
 pub fn BufferedStreamHandler::with_stdin(
   input : Bytes,
 ) -> BufferedStreamHandler {
-  { stdout: b"", stderr: b"", stdin: input, stdin_pos: 0 }
+  { stdout: b"", stderr: b"", stdin: input, stdin_pos: 0, }
 }
 
 ///|
@@ -148,8 +148,8 @@ pub struct PosixContext {
   streams : &StdStreamHandler
   mut cwd : String
   env : Map[String, String]
-  fds : Map[Int, FileHandle]
-  mut next_fd : Int
+  fds : Map[Int32, FileHandle]
+  mut next_fd : Int32
 }
 
 ///|
@@ -162,7 +162,7 @@ pub fn PosixContext::new(
   env.set("HOME", "/home")
   env.set("PATH", "/bin:/usr/bin")
   env.set("PWD", "/")
-  { fs, streams, cwd: "/", env, fds: {}, next_fd: 3 } // 0, 1, 2 are reserved for stdin/stdout/stderr
+  { fs, streams, cwd: "/", env, fds: {}, next_fd: 3, } // 0, 1, 2 are reserved for stdin/stdout/stderr
 }
 
 ///|
@@ -235,7 +235,7 @@ pub fn PosixContext::open(
   self : PosixContext,
   path : String,
   flags : OpenFlags,
-) -> Int raise PosixError {
+) -> Int32 raise PosixError {
   let abs_path = self.resolve_path(path)
 
   // Check if file exists
@@ -265,7 +265,7 @@ pub fn PosixContext::open(
   // Allocate file descriptor
   let fd = self.next_fd
   self.next_fd += 1
-  let handle = FileHandle::{ path: abs_path, flags, position: 0 }
+  let handle = FileHandle::{ path: abs_path, flags, position: 0, }
 
   // Set position to end if append mode
   if flags.append {
@@ -280,7 +280,7 @@ pub fn PosixContext::open(
 /// Close a file
 pub fn PosixContext::close(
   self : PosixContext,
-  fd : Int,
+  fd : Int32,
 ) -> Unit raise PosixError {
   if fd < 3 {
     // Cannot close standard streams
@@ -296,8 +296,8 @@ pub fn PosixContext::close(
 /// Read from file descriptor
 pub fn PosixContext::read(
   self : PosixContext,
-  fd : Int,
-  len : Int,
+  fd : Int32,
+  len : Int32,
 ) -> Bytes raise PosixError {
   // Handle standard streams
   if fd == STDIN_FD {
@@ -330,9 +330,9 @@ pub fn PosixContext::read(
 /// Write to file descriptor
 pub fn PosixContext::write(
   self : PosixContext,
-  fd : Int,
+  fd : Int32,
   data : Bytes,
-) -> Int raise PosixError {
+) -> Int32 raise PosixError {
   // Handle standard streams
   if fd == STDOUT_FD {
     return self.streams.write(StdStream::Stdout, data)
@@ -380,10 +380,10 @@ pub fn PosixContext::write(
 /// Seek in file
 pub fn PosixContext::lseek(
   self : PosixContext,
-  fd : Int,
-  offset : Int,
-  whence : Int, // 0=SEEK_SET, 1=SEEK_CUR, 2=SEEK_END
-) -> Int raise PosixError {
+  fd : Int32,
+  offset : Int32,
+  whence : Int32, // 0=SEEK_SET, 1=SEEK_CUR, 2=SEEK_END
+) -> Int32 raise PosixError {
   if fd < 3 {
     raise PosixError::EINVAL("cannot seek on standard streams")
   }

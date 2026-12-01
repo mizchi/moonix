@@ -4,7 +4,7 @@
 /// Create a minimal capability set (read-only filesystem)
 pub fn CapabilitySet::minimal() -> CapabilitySet {
   CapabilitySet::from_array([
-    FsRead({ pattern: "/**", allow: true }),
+    FsRead({ pattern: "/**", allow: true, }),
     ClockMonotonic,
   ])
 }
@@ -13,9 +13,9 @@ pub fn CapabilitySet::minimal() -> CapabilitySet {
 /// Create a sandbox capability set (read-write in /tmp only)
 pub fn CapabilitySet::sandbox() -> CapabilitySet {
   CapabilitySet::from_array([
-    FsRead({ pattern: "/**", allow: true }),
-    FsWrite({ pattern: "/tmp/**", allow: true }),
-    FsDelete({ pattern: "/tmp/**", allow: true }),
+    FsRead({ pattern: "/**", allow: true, }),
+    FsWrite({ pattern: "/tmp/**", allow: true, }),
+    FsDelete({ pattern: "/tmp/**", allow: true, }),
     ClockMonotonic,
     RandomRead,
     GitSnapshot,
@@ -26,10 +26,10 @@ pub fn CapabilitySet::sandbox() -> CapabilitySet {
 /// Create a developer capability set (full filesystem, limited network)
 pub fn CapabilitySet::developer() -> CapabilitySet {
   CapabilitySet::from_array([
-    FsRead({ pattern: "/**", allow: true }),
-    FsWrite({ pattern: "/**", allow: true }),
-    FsDelete({ pattern: "/**", allow: true }),
-    FsExecute({ pattern: "/**", allow: true }),
+    FsRead({ pattern: "/**", allow: true, }),
+    FsWrite({ pattern: "/**", allow: true, }),
+    FsDelete({ pattern: "/**", allow: true, }),
+    FsExecute({ pattern: "/**", allow: true, }),
     ClockRead,
     ClockMonotonic,
     RandomRead,
@@ -48,9 +48,9 @@ pub fn CapabilitySet::agent(
   allowed_hosts : Array[String],
 ) -> CapabilitySet {
   let caps : Array[Capability] = [
-    FsRead({ pattern: "/**", allow: true }),
-    FsWrite({ pattern: "/**", allow: true }),
-    FsDelete({ pattern: "/**", allow: true }),
+    FsRead({ pattern: "/**", allow: true, }),
+    FsWrite({ pattern: "/**", allow: true, }),
+    FsDelete({ pattern: "/**", allow: true, }),
     ClockRead,
     ClockMonotonic,
     RandomRead,
@@ -63,7 +63,7 @@ pub fn CapabilitySet::agent(
   ]
   // Add network capabilities
   for host in allowed_hosts {
-    caps.push(NetConnect({ pattern: host, port: None }))
+    caps.push(NetConnect({ pattern: host, port: None, }))
   }
   CapabilitySet::from_array(caps)
 }
@@ -72,11 +72,11 @@ pub fn CapabilitySet::agent(
 /// Create an unrestricted capability set (for testing only)
 pub fn CapabilitySet::unrestricted() -> CapabilitySet {
   CapabilitySet::from_array([
-    FsRead({ pattern: "/**", allow: true }),
-    FsWrite({ pattern: "/**", allow: true }),
-    FsDelete({ pattern: "/**", allow: true }),
-    FsExecute({ pattern: "/**", allow: true }),
-    NetConnect({ pattern: "*", port: None }),
+    FsRead({ pattern: "/**", allow: true, }),
+    FsWrite({ pattern: "/**", allow: true, }),
+    FsDelete({ pattern: "/**", allow: true, }),
+    FsExecute({ pattern: "/**", allow: true, }),
+    NetConnect({ pattern: "*", port: None, }),
     NetListen(0), // Any port
     McpCall(["*"]),
     McpServe,

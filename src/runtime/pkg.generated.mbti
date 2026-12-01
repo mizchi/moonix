@@ -43,15 +43,15 @@ pub fn AgentRuntime::fork(Self, RuntimeSnapshot, String) -> Unit raise RuntimeEr
 pub fn AgentRuntime::fork_here(Self, String, message? : String) -> RuntimeSnapshot raise RuntimeError
 pub fn AgentRuntime::get_all_env(Self) -> Array[(String, String)]
 pub fn AgentRuntime::get_dirty_paths(Self) -> Array[String]
-pub fn AgentRuntime::get_effect_log_head(Self) -> Int
+pub fn AgentRuntime::get_effect_log_head(Self) -> Int32
 pub fn AgentRuntime::get_effects(Self) -> Array[@effect.EffectEntry]
-pub fn AgentRuntime::get_effects_after(Self, Int) -> Array[@effect.EffectEntry]
+pub fn AgentRuntime::get_effects_after(Self, Int32) -> Array[@effect.EffectEntry]
 pub fn AgentRuntime::get_http_effects(Self) -> Array[@effect.EffectEntry]
 pub fn AgentRuntime::get_mcp_effects(Self) -> Array[@effect.EffectEntry]
 pub fn AgentRuntime::getcwd(Self) -> String
 pub fn AgentRuntime::getenv(Self, String) -> String?
 pub fn AgentRuntime::has_changes(Self) -> Bool
-pub fn AgentRuntime::history(Self, max_count? : Int) -> Array[@gitfs.SnapshotId] raise RuntimeError
+pub fn AgentRuntime::history(Self, max_count? : Int32) -> Array[@gitfs.SnapshotId] raise RuntimeError
 pub fn AgentRuntime::http_request(Self, String, String, Bytes?, (String, String, Bytes?) -> HttpResponse) -> HttpResponse raise RuntimeError
 pub fn AgentRuntime::is_dir(Self, String) -> Bool
 pub fn AgentRuntime::is_file(Self, String) -> Bool
@@ -60,7 +60,7 @@ pub fn AgentRuntime::mcp_call(Self, String, String?, (String, String?) -> McpRes
 pub fn AgentRuntime::mkdir(Self, String) -> Unit raise RuntimeError
 pub fn AgentRuntime::mkdir_p(Self, String) -> Unit raise RuntimeError
 pub fn AgentRuntime::new(RuntimeConfig) -> Self
-pub fn AgentRuntime::random_bytes(Self, Int) -> Bytes raise RuntimeError
+pub fn AgentRuntime::random_bytes(Self, Int32) -> Bytes raise RuntimeError
 pub fn AgentRuntime::read_file(Self, String) -> Bytes raise RuntimeError
 pub fn AgentRuntime::read_string(Self, String) -> String raise RuntimeError
 pub fn AgentRuntime::readdir(Self, String) -> Array[@fs.DirEntry] raise RuntimeError
@@ -80,7 +80,7 @@ pub fn AgentRuntime::write_file(Self, String, Bytes) -> Unit raise RuntimeError
 pub fn AgentRuntime::write_string(Self, String, String) -> Unit raise RuntimeError
 
 pub(all) struct HttpResponse {
-  status : Int
+  status : Int32
   body : Bytes
 }
 
@@ -91,7 +91,7 @@ pub(all) struct McpResult {
 }
 
 pub(all) struct ProcessResult {
-  exit_code : Int
+  exit_code : Int32
   stdout : Bytes
   stderr : Bytes
 }
@@ -113,7 +113,7 @@ pub fn RuntimeConfig::unrestricted() -> Self
 
 pub struct RuntimeSnapshot {
   git_snapshot : @gitfs.SnapshotId
-  effect_log_head : Int
+  effect_log_head : Int32
   env : Map[String, String]
   cwd : String
 }

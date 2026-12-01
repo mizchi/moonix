@@ -5,7 +5,7 @@
 pub enum TokenKind {
   // Literals
   Word(String) // command name, argument, etc.
-  IoNumber(Int) // file descriptor number before redirection
+  IoNumber(Int32) // file descriptor number before redirection
 
   // Operators
   Pipe // |
@@ -62,23 +62,23 @@ pub enum TokenKind {
 /// Token with position information
 pub struct Token {
   kind : TokenKind
-  line : Int
-  col : Int
+  line : Int32
+  col : Int32
 }
 
 ///|
-pub fn Token::new(kind : TokenKind, line : Int, col : Int) -> Token {
-  { kind, line, col }
+pub fn Token::new(kind : TokenKind, line : Int32, col : Int32) -> Token {
+  { kind, line, col, }
 }
 
 ///|
-pub fn Token::word(s : String, line : Int, col : Int) -> Token {
-  { kind: Word(s), line, col }
+pub fn Token::word(s : String, line : Int32, col : Int32) -> Token {
+  { kind: Word(s), line, col, }
 }
 
 ///|
-pub fn Token::eof(line : Int, col : Int) -> Token {
-  { kind: Eof, line, col }
+pub fn Token::eof(line : Int32, col : Int32) -> Token {
+  { kind: Eof, line, col, }
 }
 
 ///|
@@ -183,3 +183,6 @@ pub impl Show for TokenKind with fn output(self, logger) {
     Eof => logger.write_string("Eof")
   }
 }
+
+///|
+pub extend TokenKind with Show::{to_string}

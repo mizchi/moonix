@@ -6,7 +6,7 @@ pub struct P2MemoryConfig {
   cwd : String
   prng_seed : UInt64
   wall_seconds : UInt64
-  wall_nanoseconds : UInt
+  wall_nanoseconds : UInt32
   preopens : Array[String]
 }
 
@@ -39,7 +39,7 @@ pub struct P2MemoryContext {
 ///|
 pub fn P2MemoryContext::new(
   config : P2MemoryConfig,
-  fs? : @fs.MemFs = @fs.MemFs::new(),
+  fs~ : @fs.MemFs = @fs.MemFs::new(),
 ) -> P2MemoryContext {
   let kernel = Kernel::new(
     fs,
@@ -75,7 +75,7 @@ pub fn P2MemoryContext::get_stderr(self : P2MemoryContext) -> Bytes {
 }
 
 ///|
-pub fn P2MemoryContext::get_exit_code(self : P2MemoryContext) -> Int? {
+pub fn P2MemoryContext::get_exit_code(self : P2MemoryContext) -> Int32? {
   self.kernel.exit_code
 }
 
@@ -88,7 +88,7 @@ pub fn P2MemoryContext::get_fs(self : P2MemoryContext) -> @fs.MemFs {
 pub fn P2MemoryContext::register_http_handler(
   self : P2MemoryContext,
   handler : (String, String, Array[(String, Bytes)], Bytes) -> (
-    Int,
+    Int32,
     Array[(String, Bytes)],
     Bytes,
   ),

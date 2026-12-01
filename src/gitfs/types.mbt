@@ -29,7 +29,7 @@ pub struct GitBackedFs {
 
 ///|
 /// Create a new GitBackedFs
-pub fn GitBackedFs::new(author? : String = "moonix") -> GitBackedFs {
+pub fn GitBackedFs::new(author~ : String = "moonix") -> GitBackedFs {
   let memfs = @fs.MemFs::new()
   let fs = {
     memfs,

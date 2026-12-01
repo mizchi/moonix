@@ -55,7 +55,7 @@ pub struct ChatRequest {
   messages : Array[Message]
   tools : Array[Tool]?
   tool_choice : String? // "auto", "none", or specific
-  max_tokens : Int?
+  max_tokens : Int32?
   temperature : Double?
 }
 
@@ -71,7 +71,7 @@ pub struct ChatResponse {
 ///|
 /// Response choice
 pub struct Choice {
-  index : Int
+  index : Int32
   message : Message
   finish_reason : String // "stop", "tool_calls", "length"
 }
@@ -79,15 +79,15 @@ pub struct Choice {
 ///|
 /// Token usage
 pub struct Usage {
-  prompt_tokens : Int
-  completion_tokens : Int
-  total_tokens : Int
+  prompt_tokens : Int32
+  completion_tokens : Int32
+  total_tokens : Int32
 }
 
 ///|
 /// LLM Client error
 pub suberror LlmError {
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
   ApiError(String)
   RateLimited
@@ -120,19 +120,19 @@ pub fn Role::from_string(s : String) -> Role? {
 ///|
 /// Create a system message
 pub fn Message::system(content : String) -> Message {
-  { role: System, content, tool_call_id: None, tool_calls: None }
+  { role: System, content, tool_call_id: None, tool_calls: None, }
 }
 
 ///|
 /// Create a user message
 pub fn Message::user(content : String) -> Message {
-  { role: User, content, tool_call_id: None, tool_calls: None }
+  { role: User, content, tool_call_id: None, tool_calls: None, }
 }
 
 ///|
 /// Create an assistant message
 pub fn Message::assistant(content : String) -> Message {
-  { role: Assistant, content, tool_call_id: None, tool_calls: None }
+  { role: Assistant, content, tool_call_id: None, tool_calls: None, }
 }
 
 ///|
@@ -141,7 +141,7 @@ pub fn Message::tool_response(
   tool_call_id : String,
   content : String,
 ) -> Message {
-  { role: Tool, content, tool_call_id: Some(tool_call_id), tool_calls: None }
+  { role: Tool, content, tool_call_id: Some(tool_call_id), tool_calls: None, }
 }
 
 ///|
@@ -151,5 +151,5 @@ pub fn Tool::function(
   description : String,
   parameters : Json,
 ) -> Tool {
-  { tool_type: "function", function: { name, description, parameters } }
+  { tool_type: "function", function: { name, description, parameters, }, }
 }

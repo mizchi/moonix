@@ -223,9 +223,15 @@ test "clocks: timezone display returns UTC" {
 
 ///|
 test "random: same seed produces same bytes" {
-  let config1 = P2MemoryConfig::{ ..P2MemoryConfig::default(), prng_seed: 99UL }
+  let config1 = P2MemoryConfig::{
+    ..P2MemoryConfig::default(),
+    prng_seed: 99UL,
+  }
   let ctx1 = P2MemoryContext::new(config1)
-  let config2 = P2MemoryConfig::{ ..P2MemoryConfig::default(), prng_seed: 99UL }
+  let config2 = P2MemoryConfig::{
+    ..P2MemoryConfig::default(),
+    prng_seed: 99UL,
+  }
   let ctx2 = P2MemoryContext::new(config2)
   let r1 = (ctx1.random as &@p2.WasiRandomRandomAdapter).get_random_bytes(16UL)
   let r2 = (ctx2.random as &@p2.WasiRandomRandomAdapter).get_random_bytes(16UL)

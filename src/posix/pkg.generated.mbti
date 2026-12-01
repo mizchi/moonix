@@ -6,15 +6,16 @@ import {
 }
 
 // Values
-pub const STDERR_FD : Int = 2
+pub const STDERR_FD : Int32 = 2
 
-pub const STDIN_FD : Int = 0
+pub const STDIN_FD : Int32 = 0
 
-pub const STDOUT_FD : Int = 1
+pub const STDOUT_FD : Int32 = 1
 
 pub fn fs_error_to_posix(@fs.FsError) -> PosixError
 
 // Errors
+#derive(Eq)
 pub(all) suberror PosixError {
   ENOENT(String)
   EEXIST(String)
@@ -25,7 +26,7 @@ pub(all) suberror PosixError {
   EIO(String)
   EACCES(String)
   ENOTEMPTY(String)
-} derive(Eq)
+}
 pub impl Show for PosixError
 
 // Types and methods
@@ -33,7 +34,7 @@ pub struct BufferedStreamHandler {
   mut stdout : Bytes
   mut stderr : Bytes
   stdin : Bytes
-  mut stdin_pos : Int
+  mut stdin_pos : Int32
 }
 pub fn BufferedStreamHandler::get_stderr(Self) -> Bytes
 pub fn BufferedStreamHandler::get_stdout(Self) -> Bytes
@@ -48,13 +49,14 @@ pub struct NullStreamHandler {
 pub fn NullStreamHandler::new() -> Self
 pub impl StdStreamHandler for NullStreamHandler
 
+#derive(Eq)
 pub(all) struct OpenFlags {
   read : Bool
   write : Bool
   create : Bool
   truncate : Bool
   append : Bool
-} derive(Eq)
+}
 pub fn OpenFlags::create_write() -> Self
 pub fn OpenFlags::default() -> Self
 pub fn OpenFlags::read_write() -> Self
@@ -65,22 +67,22 @@ pub struct PosixContext {
   streams : &StdStreamHandler
   mut cwd : String
   env : Map[String, String]
-  fds : Map[Int, FileHandle]
-  mut next_fd : Int
+  fds : Map[Int32, FileHandle]
+  mut next_fd : Int32
 }
 pub fn PosixContext::chdir(Self, String) -> Unit raise PosixError
-pub fn PosixContext::close(Self, Int) -> Unit raise PosixError
+pub fn PosixContext::close(Self, Int32) -> Unit raise PosixError
 pub fn PosixContext::get_all_env(Self) -> Array[(String, String)]
 pub fn PosixContext::getcwd(Self) -> String
 pub fn PosixContext::getenv(Self, String) -> String?
-pub fn PosixContext::lseek(Self, Int, Int, Int) -> Int raise PosixError
+pub fn PosixContext::lseek(Self, Int32, Int32, Int32) -> Int32 raise PosixError
 pub fn PosixContext::new(&@fs.FileSystemBackend, &StdStreamHandler) -> Self
-pub fn PosixContext::open(Self, String, OpenFlags) -> Int raise PosixError
-pub fn PosixContext::read(Self, Int, Int) -> Bytes raise PosixError
+pub fn PosixContext::open(Self, String, OpenFlags) -> Int32 raise PosixError
+pub fn PosixContext::read(Self, Int32, Int32) -> Bytes raise PosixError
 pub fn PosixContext::resolve_path(Self, String) -> String
 pub fn PosixContext::setenv(Self, String, String) -> Unit
 pub fn PosixContext::unsetenv(Self, String) -> Unit
-pub fn PosixContext::write(Self, Int, Bytes) -> Int raise PosixError
+pub fn PosixContext::write(Self, Int32, Bytes) -> Int32 raise PosixError
 
 pub(all) enum StdStream {
   Stdin
@@ -92,6 +94,6 @@ pub(all) enum StdStream {
 
 // Traits
 pub(open) trait StdStreamHandler {
-  fn read(Self, StdStream, Int) -> Bytes
-  fn write(Self, StdStream, Bytes) -> Int
+  fn read(Self, StdStream, Int32) -> Bytes
+  fn write(Self, StdStream, Bytes) -> Int32
 }

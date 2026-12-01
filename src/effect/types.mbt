@@ -5,7 +5,7 @@
 pub struct HttpEffectData {
   http_method : String
   url : String
-  status : Int?
+  status : Int32?
   request_body : Bytes?
   response_body : Bytes?
 }
@@ -31,7 +31,7 @@ pub struct A2AEffectData {
 /// Socket effect details
 pub struct SocketEffectData {
   host : String
-  port : Int
+  port : Int32
   direction : String // "connect", "send", "receive"
   data : Bytes?
 }
@@ -58,7 +58,7 @@ pub enum EffectKind {
   RandomGenerate(Bytes)
 
   // Process spawn
-  ProcessSpawn(String, Array[String], Int?) // cmd, args, exit_code
+  ProcessSpawn(String, Array[String], Int32?) // cmd, args, exit_code
 }
 
 ///|
@@ -75,7 +75,7 @@ pub struct EffectEntry {
   /// Parent git snapshot at execution time
   parent_snapshot : String?
   /// Sequence number in log
-  seq : Int
+  seq : Int32
 }
 
 ///|
@@ -85,11 +85,11 @@ pub fn EffectEntry::new(
   timestamp : Int64,
   duration_ns : Int64,
   parent_snapshot : String?,
-  seq : Int,
+  seq : Int32,
 ) -> EffectEntry {
   // Generate ID from content hash
   let id = generate_effect_id(kind, timestamp, seq)
-  { id, timestamp, kind, duration_ns, parent_snapshot, seq }
+  { id, timestamp, kind, duration_ns, parent_snapshot, seq, }
 }
 
 ///|
@@ -97,7 +97,7 @@ pub fn EffectEntry::new(
 fn generate_effect_id(
   kind : EffectKind,
   timestamp : Int64,
-  seq : Int,
+  seq : Int32,
 ) -> String {
   // Simple hash combining kind description, timestamp, and seq
   let kind_str = effect_kind_to_string(kind)

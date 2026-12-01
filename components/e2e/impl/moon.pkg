@@ -1,0 +1,43 @@
+import {
+  "mizchi/wasi/gen/cabi",
+  "mizchi/wasi/gen/interface/wasi/filesystem/preopens",
+  "mizchi/wasi/gen/interface/wasi/filesystem/types" @fs,
+  "mizchi/wasi/gen/interface/wasi/io/streams",
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+  "mizchi/wasi/gen/interface/wasi/cli/stdout",
+  "mizchi/wasi/gen/interface/wasi/cli/stderr",
+  "mizchi/wasi/gen/interface/wasi/cli/stdin",
+  "mizchi/wasi/gen/interface/wasi/cli/exit",
+  "mizchi/wasi/gen/interface/wasi/cli/environment",
+  "mizchi/wasi/gen/interface/wasi/clocks/wall-clock" @wall_clock,
+  "mizchi/wasi/gen/interface/wasi/clocks/monotonic-clock" @mono_clock,
+  "mizchi/wasi/gen/interface/wasi/random/random",
+  "mizchi/wasi/gen/interface/wasi/random/insecure",
+  "mizchi/wasi/gen/interface/wasi/random/insecure-seed" @insecure_seed,
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
+  "mizchi/wasi/gen/interface/wasi/sockets/instance-network" @instance_network,
+  "mizchi/wasi/gen/interface/wasi/sockets/tcp-create-socket" @tcp_create,
+  "mizchi/wasi/gen/interface/wasi/sockets/udp-create-socket" @udp_create,
+  "mizchi/wasi/gen/interface/wasi/sockets/ip-name-lookup" @ip_lookup,
+}
+
+pkgtype(kind: "executable")
+
+options(
+  link: {
+    "wasm": {
+      "exports": [
+        "cabi_realloc:cabi_realloc",
+        "wasmExportRun:wasi:cli/run@0.2.9#run",
+      ],
+      "export-memory-name": "memory",
+    },
+    "wasm-gc": {
+      "exports": [
+        "cabi_realloc:cabi_realloc",
+        "wasmExportRun:wasi:cli/run@0.2.9#run",
+      ],
+      "export-memory-name": "memory",
+    },
+  },
+)

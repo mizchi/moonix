@@ -25,33 +25,49 @@ pub struct GitBackedFs {
 pub fn GitBackedFs::branch(Self, String) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::branch_at(Self, String, @bit_object.ObjectId) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::cherry_pick(Self, @bit_object.ObjectId) -> @bit_lib.CherryPickResult raise @bit_object.GitError
+pub fn GitBackedFs::copy_file(Self, String, String) -> Unit raise @fs.FsError
 pub fn GitBackedFs::current_branch(Self) -> String? raise @bit_object.GitError
 pub fn GitBackedFs::delete_tag(Self, String) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::diff(Self) -> Array[@bit_lib.DiffFile] raise @bit_object.GitError
 pub fn GitBackedFs::diff_text(Self) -> String raise @bit_object.GitError
+pub fn GitBackedFs::exists(Self, String) -> Bool
 pub fn GitBackedFs::get_dirty_paths(Self) -> Array[String]
 pub fn GitBackedFs::get_head(Self) -> @bit_object.ObjectId?
 pub fn GitBackedFs::get_memfs(Self) -> @fs.MemFs
 pub fn GitBackedFs::has_changes(Self) -> Bool
-pub fn GitBackedFs::history(Self, max_count? : Int) -> Array[SnapshotId] raise @bit_object.GitError
+pub fn GitBackedFs::history(Self, max_count? : Int32) -> Array[SnapshotId] raise @bit_object.GitError
+pub fn GitBackedFs::is_dir(Self, String) -> Bool
+pub fn GitBackedFs::is_file(Self, String) -> Bool
 pub fn GitBackedFs::list_branches(Self) -> Array[String] raise @bit_object.GitError
 pub fn GitBackedFs::list_tags(Self) -> Array[String]
 pub fn GitBackedFs::merge(Self, String) -> @bit_lib.MergeResult raise @bit_object.GitError
+pub fn GitBackedFs::mkdir(Self, String) -> Unit raise @fs.FsError
+pub fn GitBackedFs::mkdir_p(Self, String) -> Unit raise @fs.FsError
 pub fn GitBackedFs::new(author? : String) -> Self
+pub fn GitBackedFs::read_file(Self, String) -> Bytes raise @fs.FsError
+pub fn GitBackedFs::read_string(Self, String) -> String raise @fs.FsError
+pub fn GitBackedFs::readdir(Self, String) -> Array[@fs.DirEntry] raise @fs.FsError
+pub fn GitBackedFs::remove(Self, String) -> Unit raise @fs.FsError
+pub fn GitBackedFs::rename(Self, String, String) -> Unit raise @fs.FsError
 pub fn GitBackedFs::reset(Self, @bit_object.ObjectId, mode? : @bit_lib.ResetMode) -> @bit_object.ObjectId raise @bit_object.GitError
+pub fn GitBackedFs::rm_rf(Self, String) -> Unit raise @fs.FsError
+pub fn GitBackedFs::rmdir(Self, String) -> Unit raise @fs.FsError
 pub fn GitBackedFs::rollback(Self, SnapshotId) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::rollback_to(Self, @bit_object.ObjectId) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::set_timestamp_provider(Self, () -> Int64) -> Unit
 pub fn GitBackedFs::snapshot(Self, String) -> SnapshotId raise @bit_object.GitError
 pub async fn GitBackedFs::stash(Self, message? : String) -> @bit_object.ObjectId? raise @bit_object.GitError
-pub fn GitBackedFs::stash_apply(Self, index? : Int) -> Unit raise @bit_object.GitError
-pub fn GitBackedFs::stash_drop(Self, index? : Int) -> Unit raise @bit_object.GitError
+pub fn GitBackedFs::stash_apply(Self, index? : Int32) -> Unit raise @bit_object.GitError
+pub fn GitBackedFs::stash_drop(Self, index? : Int32) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::stash_list(Self) -> Array[@bit_lib.StashEntry] raise @bit_object.GitError
-pub fn GitBackedFs::stash_pop(Self, index? : Int) -> Unit raise @bit_object.GitError
+pub fn GitBackedFs::stash_pop(Self, index? : Int32) -> Unit raise @bit_object.GitError
+pub fn GitBackedFs::stat(Self, String) -> @fs.FileStat raise @fs.FsError
 pub async fn GitBackedFs::status(Self) -> @bit_lib.Status raise @bit_object.GitError
 pub fn GitBackedFs::switch(Self, String) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::tag(Self, String) -> Unit raise @bit_object.GitError
 pub fn GitBackedFs::tag_at(Self, String, @bit_object.ObjectId) -> Unit raise @bit_object.GitError
+pub fn GitBackedFs::write_file(Self, String, Bytes) -> Unit raise @fs.FsError
+pub fn GitBackedFs::write_string(Self, String, String) -> Unit raise @fs.FsError
 pub impl @bit_types.FileSystem for GitBackedFs
 pub impl @bit_types.RepoFileSystem for GitBackedFs
 pub impl @fs.FileSystemBackend for GitBackedFs

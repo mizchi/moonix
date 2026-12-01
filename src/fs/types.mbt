@@ -2,6 +2,7 @@
 
 ///|
 /// File system errors
+#derive(Eq, Debug)
 pub(all) suberror FsError {
   NotFound(String)
   AlreadyExists(String)
@@ -12,7 +13,7 @@ pub(all) suberror FsError {
   PermissionDenied(String)
   InvalidPath(String)
   IoError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for FsError with fn output(self, logger) {
@@ -67,11 +68,12 @@ pub impl Show for FsError with fn output(self, logger) {
 
 ///|
 /// File type enumeration
+#derive(Eq, Debug)
 pub(all) enum FileType {
   File
   Directory
   Symlink
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for FileType with fn output(self, logger) {
@@ -84,11 +86,12 @@ pub impl Show for FileType with fn output(self, logger) {
 
 ///|
 /// File metadata
+#derive(Eq)
 pub(all) struct FileStat {
   file_type : FileType
-  size : Int
+  size : Int32
   // Future: mtime, atime, ctime, mode, etc.
-} derive(Eq)
+}
 
 ///|
 pub impl Show for FileStat with fn output(self, logger) {
@@ -102,15 +105,16 @@ pub impl Show for FileStat with fn output(self, logger) {
 ///|
 /// Default file stat
 pub fn FileStat::default() -> FileStat {
-  { file_type: FileType::File, size: 0 }
+  { file_type: FileType::File, size: 0, }
 }
 
 ///|
 /// Directory entry
+#derive(Eq)
 pub(all) struct DirEntry {
   name : String
   file_type : FileType
-} derive(Eq)
+}
 
 ///|
 pub impl Show for DirEntry with fn output(self, logger) {
@@ -120,3 +124,6 @@ pub impl Show for DirEntry with fn output(self, logger) {
   Show::output(self.file_type, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend FsError with Show::{to_string}

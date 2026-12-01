@@ -3,7 +3,7 @@
 ///|
 /// HTTP transport handler type
 pub struct HttpHandler {
-  handler : (String, String, Bytes?) -> (Int, Bytes)
+  handler : (String, String, Bytes?) -> (Int32, Bytes)
 }
 
 ///|
@@ -18,7 +18,7 @@ pub(all) struct McpClientConfig {
 /// MCP Client
 pub struct McpClient {
   config : McpClientConfig
-  mut request_id : Int
+  mut request_id : Int32
   mut initialized : Bool
   mut server_capabilities : McpServerCapabilities?
   mut server_info : McpServerInfo?
@@ -28,9 +28,9 @@ pub struct McpClient {
 /// Client error
 pub suberror McpClientError {
   NotInitialized
-  HttpError(Int, String)
+  HttpError(Int32, String)
   ParseError(String)
-  RpcError(Int, String)
+  RpcError(Int32, String)
   InvalidResponse(String)
 }
 
@@ -48,7 +48,7 @@ pub fn McpClient::new(config : McpClientConfig) -> McpClient {
 
 ///|
 /// Get next request ID
-fn McpClient::next_id(self : McpClient) -> Int {
+fn McpClient::next_id(self : McpClient) -> Int32 {
   let id = self.request_id
   self.request_id = self.request_id + 1
   id
@@ -128,11 +128,11 @@ fn decode_response(data : Bytes) -> JsonRpcResponse raise McpClientError {
             Some(String(s)) => s
             _ => "unknown error"
           }
-          Some({ code, message, data: err_obj.get("data") })
+          Some({ code, message, data: err_obj.get("data"), })
         }
         _ => None
       }
-      { jsonrpc: "2.0", id, result, error }
+      { jsonrpc: "2.0", id, result, error, }
     }
     _ => raise InvalidResponse("expected object")
   }
@@ -220,23 +220,23 @@ pub fn McpClient::initialize(
             Some(String(s)) => s
             _ => "unknown"
           }
-          { name, version }
+          { name, version, }
         }
-        _ => { name: "unknown", version: "unknown" }
+        _ => { name: "unknown", version: "unknown", }
       }
       let capabilities = match obj.get("capabilities") {
         Some(Object(caps)) => {
           let tools = caps.get("tools") is Some(Object(_))
           let resources = caps.get("resources") is Some(Object(_))
           let prompts = caps.get("prompts") is Some(Object(_))
-          { tools, resources, prompts }
+          { tools, resources, prompts, }
         }
-        _ => { tools: false, resources: false, prompts: false }
+        _ => { tools: false, resources: false, prompts: false, }
       }
       self.initialized = true
       self.server_info = Some(server_info)
       self.server_capabilities = Some(capabilities)
-      { protocol_version, server_info, capabilities }
+      { protocol_version, server_info, capabilities, }
     }
     _ => raise InvalidResponse("expected object for initialize result")
   }
@@ -272,7 +272,7 @@ pub fn McpClient::list_tools(
                   Some(schema) => schema
                   _ => @json.parse("{}") catch { _ => continue }
                 }
-                parsed.push({ name, description, input_schema })
+                parsed.push({ name, description, input_schema, })
               }
               _ => ()
             }
@@ -351,9 +351,9 @@ pub fn McpClient::call_tool(
           }
         _ => ()
       }
-      { content, is_error }
+      { content, is_error, }
     }
-    _ => { content: [], is_error: true }
+    _ => { content: [], is_error: true, }
   }
 }
 
@@ -391,7 +391,7 @@ pub fn McpClient::list_resources(
                   Some(String(s)) => Some(s)
                   _ => None
                 }
-                parsed.push({ uri, name, description, mime_type })
+                parsed.push({ uri, name, description, mime_type, })
               }
               _ => ()
             }
@@ -443,7 +443,7 @@ pub fn McpClient::read_resource(
                   Some(String(s)) => Some(s)
                   _ => None
                 }
-                contents.push({ uri: item_uri, mime_type, text, blob })
+                contents.push({ uri: item_uri, mime_type, text, blob, })
               }
               _ => ()
             }
@@ -452,7 +452,7 @@ pub fn McpClient::read_resource(
       }
       { contents, }
     }
-    _ => { contents: [] }
+    _ => { contents: [], }
   }
 }
 

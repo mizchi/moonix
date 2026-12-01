@@ -27,7 +27,7 @@ pub fn AgentRuntime::wall_clock(
 /// Generate random bytes (logs effect)
 pub fn AgentRuntime::random_bytes(
   self : AgentRuntime,
-  len : Int,
+  len : Int32,
 ) -> Bytes raise RuntimeError {
   if !self.capabilities.can_read_random() {
     raise PermissionDenied("random_read")
@@ -54,7 +54,7 @@ pub fn AgentRuntime::random_bytes(
 ///|
 /// HTTP request result
 pub(all) struct HttpResponse {
-  status : Int
+  status : Int32
   body : Bytes
 }
 
@@ -212,7 +212,7 @@ pub fn AgentRuntime::a2a_delegate(
 ///|
 /// Process execution result
 pub(all) struct ProcessResult {
-  exit_code : Int
+  exit_code : Int32
   stdout : Bytes
   stderr : Bytes
 }
@@ -261,7 +261,7 @@ pub fn AgentRuntime::get_effects(
 /// Get effects after a specific point
 pub fn AgentRuntime::get_effects_after(
   self : AgentRuntime,
-  seq : Int,
+  seq : Int32,
 ) -> Array[@effect.EffectEntry] {
   self.effect_log.entries_after(seq)
 }
@@ -284,6 +284,6 @@ pub fn AgentRuntime::get_mcp_effects(
 
 ///|
 /// Get effect log head position
-pub fn AgentRuntime::get_effect_log_head(self : AgentRuntime) -> Int {
+pub fn AgentRuntime::get_effect_log_head(self : AgentRuntime) -> Int32 {
   self.effect_log.head()
 }

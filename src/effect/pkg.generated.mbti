@@ -19,9 +19,9 @@ pub struct EffectEntry {
   kind : EffectKind
   duration_ns : Int64
   parent_snapshot : String?
-  seq : Int
+  seq : Int32
 }
-pub fn EffectEntry::new(EffectKind, Int64, Int64, String?, Int) -> Self
+pub fn EffectEntry::new(EffectKind, Int64, Int64, String?, Int32) -> Self
 
 pub enum EffectKind {
   HttpRequest(HttpEffectData)
@@ -30,31 +30,31 @@ pub enum EffectKind {
   SocketOp(SocketEffectData)
   WallClockRead(Int64)
   RandomGenerate(Bytes)
-  ProcessSpawn(String, Array[String], Int?)
+  ProcessSpawn(String, Array[String], Int32?)
 }
 
 pub struct EffectLog {
   mut entries : Array[EffectEntry]
-  mut seq : Int
+  mut seq : Int32
   mut timestamp_provider : () -> Int64
   mut current_snapshot : String?
 }
 pub fn EffectLog::clear(Self) -> Unit
-pub fn EffectLog::entries_after(Self, Int) -> Array[EffectEntry]
+pub fn EffectLog::entries_after(Self, Int32) -> Array[EffectEntry]
 pub fn EffectLog::entries_after_snapshot(Self, String) -> Array[EffectEntry]
 pub fn EffectLog::filter_by_kind(Self, (EffectKind) -> Bool) -> Array[EffectEntry]
 pub fn EffectLog::get_entries(Self) -> Array[EffectEntry]
-pub fn EffectLog::head(Self) -> Int
+pub fn EffectLog::head(Self) -> Int32
 pub fn EffectLog::http_effects(Self) -> Array[EffectEntry]
-pub fn EffectLog::length(Self) -> Int
+pub fn EffectLog::length(Self) -> Int32
 pub fn EffectLog::mcp_effects(Self) -> Array[EffectEntry]
 pub fn EffectLog::new() -> Self
 pub fn EffectLog::record(Self, EffectKind, duration_ns? : Int64) -> EffectEntry
 pub fn EffectLog::record_a2a(Self, String, String, String, String?, duration_ns? : Int64) -> EffectEntry
 pub fn EffectLog::record_clock(Self, Int64) -> EffectEntry
-pub fn EffectLog::record_http(Self, String, String, Int?, Bytes?, Bytes?, duration_ns? : Int64) -> EffectEntry
+pub fn EffectLog::record_http(Self, String, String, Int32?, Bytes?, Bytes?, duration_ns? : Int64) -> EffectEntry
 pub fn EffectLog::record_mcp(Self, String, String?, String?, duration_ns? : Int64) -> EffectEntry
-pub fn EffectLog::record_process(Self, String, Array[String], Int?, duration_ns? : Int64) -> EffectEntry
+pub fn EffectLog::record_process(Self, String, Array[String], Int32?, duration_ns? : Int64) -> EffectEntry
 pub fn EffectLog::record_random(Self, Bytes) -> EffectEntry
 pub fn EffectLog::set_current_snapshot(Self, String?) -> Unit
 pub fn EffectLog::set_timestamp_provider(Self, () -> Int64) -> Unit
@@ -62,7 +62,7 @@ pub fn EffectLog::set_timestamp_provider(Self, () -> Int64) -> Unit
 pub struct HttpEffectData {
   http_method : String
   url : String
-  status : Int?
+  status : Int32?
   request_body : Bytes?
   response_body : Bytes?
 }
@@ -75,7 +75,7 @@ pub struct McpEffectData {
 
 pub struct SocketEffectData {
   host : String
-  port : Int
+  port : Int32
   direction : String
   data : Bytes?
 }

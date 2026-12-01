@@ -12,7 +12,7 @@ pub async fn GitBackedFs::status(
 /// Push current changes to stash (async because bit's stash_push is async)
 pub async fn GitBackedFs::stash(
   self : GitBackedFs,
-  message? : String = "",
+  message~ : String = "",
 ) -> @object.ObjectId? raise @types.GitError {
   let timestamp = self.get_timestamp()
   let result = @lib.stash_push(
@@ -98,7 +98,7 @@ pub fn GitBackedFs::cherry_pick(
 pub fn GitBackedFs::reset(
   self : GitBackedFs,
   commit_id : @object.ObjectId,
-  mode? : @lib.ResetMode = Mixed,
+  mode~ : @lib.ResetMode = Mixed,
 ) -> @object.ObjectId raise @types.GitError {
   let result = @lib.reset(self, self, self.root, commit_id.to_hex(), mode)
   self.head = @lib.resolve_head_commit(self, self.git_dir)
@@ -147,7 +147,7 @@ pub fn GitBackedFs::list_tags(self : GitBackedFs) -> Array[String] {
 /// Apply a stash entry (keep it in stash list)
 pub fn GitBackedFs::stash_apply(
   self : GitBackedFs,
-  index? : Int = 0,
+  index~ : Int32 = 0,
 ) -> Unit raise @types.GitError {
   @lib.stash_apply(self, self, self.root, index, false)
   self.clear_dirty()
@@ -157,7 +157,7 @@ pub fn GitBackedFs::stash_apply(
 /// Pop a stash entry (apply and drop)
 pub fn GitBackedFs::stash_pop(
   self : GitBackedFs,
-  index? : Int = 0,
+  index~ : Int32 = 0,
 ) -> Unit raise @types.GitError {
   @lib.stash_apply(self, self, self.root, index, true)
   self.clear_dirty()
@@ -167,7 +167,7 @@ pub fn GitBackedFs::stash_pop(
 /// Drop a stash entry
 pub fn GitBackedFs::stash_drop(
   self : GitBackedFs,
-  index? : Int = 0,
+  index~ : Int32 = 0,
 ) -> Unit raise @types.GitError {
   @lib.stash_drop(self, self, self.root, index)
 }

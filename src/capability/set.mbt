@@ -9,13 +9,13 @@ pub struct CapabilitySet {
 ///|
 /// Create an empty capability set
 pub fn CapabilitySet::new() -> CapabilitySet {
-  { capabilities: [] }
+  { capabilities: [], }
 }
 
 ///|
 /// Create a capability set from array
 pub fn CapabilitySet::from_array(caps : Array[Capability]) -> CapabilitySet {
-  { capabilities: caps }
+  { capabilities: caps, }
 }
 
 ///|
@@ -26,7 +26,7 @@ pub fn CapabilitySet::add(
 ) -> CapabilitySet {
   let new_caps = self.capabilities.copy()
   new_caps.push(cap)
-  { capabilities: new_caps }
+  { capabilities: new_caps, }
 }
 
 ///|
@@ -92,7 +92,7 @@ pub fn CapabilitySet::can_execute(self : CapabilitySet, path : String) -> Bool {
 pub fn CapabilitySet::can_connect(
   self : CapabilitySet,
   host : String,
-  port : Int,
+  port : Int32,
 ) -> Bool {
   self.has(fn(cap) {
     match cap {

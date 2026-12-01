@@ -15,14 +15,14 @@ pub struct HttpRequestState {
   mut path : String
   mut scheme : String?
   mut authority : String?
-  headers_id : Int
+  headers_id : Int32
   body : Bytes
 }
 
 ///|
 pub struct HttpResponseState {
-  mut status : Int
-  headers_id : Int
+  mut status : Int32
+  headers_id : Int32
   body : Bytes
 }
 
@@ -31,7 +31,7 @@ pub struct Kernel {
   fs : @fs.MemFs
   // CLI
   stdin_data : Bytes
-  mut stdin_pos : Int
+  mut stdin_pos : Int32
   stdout_buf : Array[Byte]
   stderr_buf : Array[Byte]
   env : Map[String, String]
@@ -39,25 +39,25 @@ pub struct Kernel {
   cwd : String
   // Clocks
   wall_seconds : UInt64
-  wall_nanoseconds : UInt
+  wall_nanoseconds : UInt32
   monotonic_ns : UInt64
   // Random
   mut prng_state : UInt64
   // Exit
-  mut exit_code : Int?
+  mut exit_code : Int32?
   // Filesystem
   preopens : Array[String]
-  descriptors : Map[Int, DescriptorState]
-  mut next_descriptor_id : Int
+  descriptors : Map[Int32, DescriptorState]
+  mut next_descriptor_id : Int32
   // HTTP
-  http_fields : Map[Int, HttpFieldsState]
-  mut next_fields_id : Int
-  http_requests : Map[Int, HttpRequestState]
-  mut next_request_id : Int
-  http_responses : Map[Int, HttpResponseState]
-  mut next_response_id : Int
+  http_fields : Map[Int32, HttpFieldsState]
+  mut next_fields_id : Int32
+  http_requests : Map[Int32, HttpRequestState]
+  mut next_request_id : Int32
+  http_responses : Map[Int32, HttpResponseState]
+  mut next_response_id : Int32
   mut http_mock_handler : ((String, String, Array[(String, Bytes)], Bytes) -> (
-    Int,
+    Int32,
     Array[(String, Bytes)],
     Bytes,
   ))?
@@ -66,18 +66,18 @@ pub struct Kernel {
 ///|
 pub fn Kernel::new(
   fs : @fs.MemFs,
-  stdin? : Bytes = b"",
-  env? : Map[String, String] = {},
-  args? : Array[String] = [],
-  cwd? : String = "/",
-  prng_seed? : UInt64 = 42UL,
-  wall_seconds? : UInt64 = 1700000000UL,
-  wall_nanoseconds? : UInt = 0,
-  preopens? : Array[String] = ["/"],
+  stdin~ : Bytes = b"",
+  env~ : Map[String, String] = {},
+  args~ : Array[String] = [],
+  cwd~ : String = "/",
+  prng_seed~ : UInt64 = 42UL,
+  wall_seconds~ : UInt64 = 1700000000UL,
+  wall_nanoseconds~ : UInt32 = 0,
+  preopens~ : Array[String] = ["/"],
 ) -> Kernel {
-  let descriptors : Map[Int, DescriptorState] = Map([])
+  let descriptors : Map[Int32, DescriptorState] = Map([])
   for i, path in preopens {
-    descriptors[i] = { path, type_: Directory }
+    descriptors[i] = { path, type_: Directory, }
   }
   {
     fs,
@@ -107,7 +107,10 @@ pub fn Kernel::new(
 }
 
 ///|
-pub fn Kernel::alloc_descriptor(self : Kernel, state : DescriptorState) -> Int {
+pub fn Kernel::alloc_descriptor(
+  self : Kernel,
+  state : DescriptorState,
+) -> Int32 {
   let id = self.next_descriptor_id
   self.next_descriptor_id += 1
   self.descriptors[id] = state
@@ -115,7 +118,7 @@ pub fn Kernel::alloc_descriptor(self : Kernel, state : DescriptorState) -> Int {
 }
 
 ///|
-pub fn Kernel::alloc_fields(self : Kernel, state : HttpFieldsState) -> Int {
+pub fn Kernel::alloc_fields(self : Kernel, state : HttpFieldsState) -> Int32 {
   let id = self.next_fields_id
   self.next_fields_id += 1
   self.http_fields[id] = state
@@ -123,7 +126,7 @@ pub fn Kernel::alloc_fields(self : Kernel, state : HttpFieldsState) -> Int {
 }
 
 ///|
-pub fn Kernel::alloc_request(self : Kernel, state : HttpRequestState) -> Int {
+pub fn Kernel::alloc_request(self : Kernel, state : HttpRequestState) -> Int32 {
   let id = self.next_request_id
   self.next_request_id += 1
   self.http_requests[id] = state
@@ -131,7 +134,10 @@ pub fn Kernel::alloc_request(self : Kernel, state : HttpRequestState) -> Int {
 }
 
 ///|
-pub fn Kernel::alloc_response(self : Kernel, state : HttpResponseState) -> Int {
+pub fn Kernel::alloc_response(
+  self : Kernel,
+  state : HttpResponseState,
+) -> Int32 {
   let id = self.next_response_id
   self.next_response_id += 1
   self.http_responses[id] = state
@@ -145,7 +151,7 @@ pub fn Kernel::next_random_u64(self : Kernel) -> UInt64 {
 }
 
 ///|
-pub fn Kernel::next_random_bytes(self : Kernel, len : Int) -> Bytes {
+pub fn Kernel::next_random_bytes(self : Kernel, len : Int32) -> Bytes {
   let arr : Array[Byte] = []
   let mut remaining = len
   while remaining > 0 {

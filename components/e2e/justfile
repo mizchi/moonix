@@ -1,12 +1,30 @@
+moon_component := env_var_or_default("MOON_COMPONENT", "moon-component")
+preview1_adapter := "_build/wasi_snapshot_preview1.command.wasm"
+
 default:
     @just --list
 
 build:
-    moon build --target wasm --release impl
+    moon build --target-dir _build --target wasm --release impl
 
-componentize: build
-    ~/.local/bin/moon-component componentize _build/wasm/release/build/impl/impl.wasm \
-        --wit-dir wit -o component.wasm
+fetch-preview1-adapter:
+    #!/usr/bin/env sh
+    set -eu
+    mkdir -p _build
+    adapter="{{preview1_adapter}}"
+    digest=14b1c80a8d31a292493477d65264fc1c087d6aefe95fb64eb39357ca49be9cf9
+    if [ -f "$adapter" ] && printf '%s  %s\n' "$digest" "$adapter" | sha256sum -c --status; then
+      exit 0
+    fi
+    temporary=$(mktemp "$adapter.XXXXXX")
+    trap 'rm -f "$temporary"' EXIT
+    curl -fsSL https://github.com/bytecodealliance/wasmtime/releases/download/v36.0.2/wasi_snapshot_preview1.command.wasm -o "$temporary"
+    printf '%s  %s\n' "$digest" "$temporary" | sha256sum -c -
+    mv "$temporary" "$adapter"
+
+componentize: build fetch-preview1-adapter
+    "{{moon_component}}" componentize _build/wasm/release/build/moonix-component/impl/impl.wasm \
+        --wit-dir wit --adapt wasi_snapshot_preview1={{preview1_adapter}} -o component.wasm
 
 transpile: componentize
     npx jco transpile component.wasm -o out --instantiation async \

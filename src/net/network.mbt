@@ -11,16 +11,16 @@ struct Connection {
 /// Virtual network manager
 pub struct VirtualNetwork {
   /// Listening sockets: port -> socket
-  listeners : Map[Int, VSocket]
+  listeners : Map[Int32, VSocket]
   /// Active connections
   mut connections : Array[Connection]
   /// Pending connections waiting to be accepted
-  pending : Map[Int, Array[VSocket]]
+  pending : Map[Int32, Array[VSocket]]
 }
 
 ///|
 pub fn VirtualNetwork::new() -> VirtualNetwork {
-  { listeners: {}, connections: [], pending: {} }
+  { listeners: {}, connections: [], pending: {}, }
 }
 
 ///|
@@ -81,7 +81,7 @@ pub fn VirtualNetwork::accept(
             conn_socket.set_connected(NetAddr::new("client", client.get_id()))
 
             // Register connection
-            self.connections.push({ client, server: conn_socket })
+            self.connections.push({ client, server: conn_socket, })
             Some(conn_socket)
           } else {
             None
@@ -112,7 +112,7 @@ pub fn VirtualNetwork::transfer(self : VirtualNetwork) -> Unit {
 
 ///|
 /// Check if there are pending connections
-pub fn VirtualNetwork::has_pending(self : VirtualNetwork, port : Int) -> Bool {
+pub fn VirtualNetwork::has_pending(self : VirtualNetwork, port : Int32) -> Bool {
   match self.pending.get(port) {
     Some(pending_list) => pending_list.length() > 0
     None => false

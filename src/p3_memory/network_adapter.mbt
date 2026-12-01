@@ -1,11 +1,11 @@
 ///|
 pub struct NetworkAdapter {
-  _unused : Int
+  _unused : Int32
 }
 
 ///|
 pub fn NetworkAdapter::new() -> NetworkAdapter {
-  { _unused: 0 }
+  { _unused: 0, }
 }
 
 ///|

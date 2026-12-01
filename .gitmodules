@@ -1,0 +1,9 @@
+[submodule "vendor/ripple"]
+	path = vendor/ripple
+	url = https://github.com/mizchi/ripple.git
+[submodule "vendor/wasi_interface"]
+	path = vendor/wasi_interface
+	url = https://github.com/mizchi/wasi_interface.git
+[submodule "vendor/wasi"]
+	path = vendor/wasi
+	url = https://github.com/mizchi/wasi.mbt.git

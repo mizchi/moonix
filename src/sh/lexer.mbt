@@ -3,9 +3,9 @@
 pub struct Lexer {
   input : String
   chars : Array[Char]
-  mut pos : Int
-  mut line : Int
-  mut col : Int
+  mut pos : Int32
+  mut line : Int32
+  mut col : Int32
 }
 
 ///|
@@ -14,7 +14,7 @@ pub fn Lexer::new(input : String) -> Lexer {
   for c in input {
     chars.push(c)
   }
-  { input, chars, pos: 0, line: 1, col: 1 }
+  { input, chars, pos: 0, line: 1, col: 1, }
 }
 
 ///|
@@ -191,7 +191,7 @@ fn Lexer::read_word(self : Lexer) -> String {
 
 ///|
 /// Check if a word is a reserved word and return appropriate token
-fn word_to_token(word : String, line : Int, col : Int) -> Token {
+fn word_to_token(word : String, line : Int32, col : Int32) -> Token {
   let kind = match word {
     "if" => If
     "then" => Then
@@ -406,9 +406,9 @@ pub fn Lexer::tokenize(self : Lexer) -> Array[Token] raise LexError {
 ///|
 /// Lexer errors
 pub suberror LexError {
-  UnterminatedString(Int, Int)
-  UnexpectedChar(Char, Int, Int)
-  InvalidEscape(Char, Int, Int)
+  UnterminatedString(Int32, Int32)
+  UnexpectedChar(Char, Int32, Int32)
+  InvalidEscape(Char, Int32, Int32)
 }
 
 ///|
@@ -426,7 +426,7 @@ pub impl Show for LexError with fn output(self, logger) {
 // Helper functions
 
 ///|
-fn find_unquoted_equals(s : String) -> Int? {
+fn find_unquoted_equals(s : String) -> Int32? {
   let chars : Array[Char] = []
   for c in s {
     chars.push(c)
@@ -481,7 +481,7 @@ fn is_digit(c : Char) -> Bool {
 }
 
 ///|
-fn parse_int_str(s : String) -> Int? {
+fn parse_int_str(s : String) -> Int32? {
   if s.is_empty() {
     return None
   }
@@ -498,7 +498,7 @@ fn parse_int_str(s : String) -> Int? {
 }
 
 ///|
-fn substring_str(s : String, start : Int, end : Int) -> String {
+fn substring_str(s : String, start : Int32, end : Int32) -> String {
   let chars : Array[Char] = []
   for c in s {
     chars.push(c)
@@ -509,3 +509,6 @@ fn substring_str(s : String, start : Int, end : Int) -> String {
   }
   buf.to_string()
 }
+
+///|
+pub extend LexError with Show::{to_string}

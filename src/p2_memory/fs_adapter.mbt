@@ -1,22 +1,22 @@
 ///|
 pub struct FsAdapter {
   kernel : Kernel
-  mut current_descriptor : Int
-  mut current_dir_stream : Int
+  mut current_descriptor : Int32
+  mut current_dir_stream : Int32
 }
 
 ///|
 pub fn FsAdapter::new(kernel : Kernel) -> FsAdapter {
-  { kernel, current_descriptor: 0, current_dir_stream: 0 }
+  { kernel, current_descriptor: 0, current_dir_stream: 0, }
 }
 
 ///|
-pub fn FsAdapter::set_descriptor(self : FsAdapter, id : Int) -> Unit {
+pub fn FsAdapter::set_descriptor(self : FsAdapter, id : Int32) -> Unit {
   self.current_descriptor = id
 }
 
 ///|
-pub fn FsAdapter::set_dir_stream(self : FsAdapter, id : Int) -> Unit {
+pub fn FsAdapter::set_dir_stream(self : FsAdapter, id : Int32) -> Unit {
   self.current_dir_stream = id
 }
 
@@ -262,7 +262,7 @@ pub impl @p2.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_read_di
         let entries_raw = self.kernel.fs.readdir(path)
         let entries : Array[@p2.FilesystemTypesDirectoryEntry] = []
         for entry in entries_raw {
-          entries.push(@p2.FilesystemTypesDirectoryEntry::{ name: entry.name })
+          entries.push(@p2.FilesystemTypesDirectoryEntry::{ name: entry.name, })
         }
         let ds_id = self.kernel.alloc_dir_stream(DirStreamState::{
           entries,
@@ -492,7 +492,7 @@ pub impl @p2.WasiFilesystemTypesAdapter for FsAdapter with fn descriptor_metadat
       for i = 0; i < target.length(); i = i + 1 {
         h = h * 31UL + target[i].to_int().to_uint64()
       }
-      Ok(@p2.FilesystemTypesMetadataHashValue::{ lower: h, upper: 0UL })
+      Ok(@p2.FilesystemTypesMetadataHashValue::{ lower: h, upper: 0UL, })
     }
   }
 }

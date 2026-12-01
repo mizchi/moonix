@@ -25,7 +25,7 @@ pub struct Agent {
   config : AgentConfig
   mut state : AgentState
   branches : Array[ExplorationBranch]
-  mut total_tokens : Int
+  mut total_tokens : Int32
 }
 pub fn Agent::new(@runtime.AgentRuntime, @llm.OpenRouterClient, @llm.LlmHttpHandler, CompositeGoal, config? : AgentConfig) -> Self
 pub fn Agent::run(Self) -> AgentResult raise AgentError
@@ -45,8 +45,8 @@ pub enum AgentAction {
 }
 
 pub struct AgentConfig {
-  max_steps : Int
-  max_branches : Int
+  max_steps : Int32
+  max_branches : Int32
   model : String
   system_prompt : String
   tools : Array[@llm.Tool]
@@ -57,12 +57,12 @@ pub struct AgentResult {
   status : GoalStatus
   final_state : AgentState
   branches : Array[ExplorationBranch]
-  total_steps : Int
-  total_tokens : Int
+  total_steps : Int32
+  total_tokens : Int32
 }
 
 pub struct AgentState {
-  mut step : Int
+  mut step : Int32
   history : Array[Thought]
   mut branch : String?
   mut checkpoint : @runtime.RuntimeSnapshot?

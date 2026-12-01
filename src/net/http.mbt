@@ -97,7 +97,7 @@ pub fn generate_http_request(req : HttpRequest) -> Bytes {
   let buf = StringBuilder::new()
 
   // Request line
-  buf.write_string(req.http_method.to_string())
+  buf.write_string(Show::to_string(req.http_method))
   buf.write_string(" ")
   buf.write_string(req.path)
   buf.write_string(" HTTP/1.1\r\n")
@@ -178,7 +178,7 @@ pub fn parse_http_response(data : Bytes) -> HttpResponse? {
   } else {
     Bytes::new(0)
   }
-  Some({ status, status_text, headers, body })
+  Some({ status, status_text, headers, body, })
 }
 
 // Helper functions
@@ -258,7 +258,7 @@ fn split_spaces(s : String) -> Array[String] {
 }
 
 ///|
-fn find_char(s : String, target : Char) -> Int? {
+fn find_char(s : String, target : Char) -> Int32? {
   let target_code = target.to_int()
   for i, c in s {
     if c.to_int() == target_code {
@@ -269,7 +269,7 @@ fn find_char(s : String, target : Char) -> Int? {
 }
 
 ///|
-fn substring(s : String, start : Int, end : Int) -> String {
+fn substring(s : String, start : Int32, end : Int32) -> String {
   let buf = StringBuilder::new()
   let mut idx = 0
   for c in s {
@@ -303,7 +303,7 @@ fn trim(s : String) -> String {
 }
 
 ///|
-fn parse_int(s : String) -> Int? {
+fn parse_int(s : String) -> Int32? {
   let mut result = 0
   let mut has_digit = false
   for c in s {

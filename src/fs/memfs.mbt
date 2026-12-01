@@ -4,7 +4,7 @@
 /// Inode types
 priv enum InodeData {
   File(Bytes)
-  Directory(Map[String, Int]) // name -> inode_id
+  Directory(Map[String, Int32]) // name -> inode_id
 }
 
 ///|
@@ -17,13 +17,13 @@ struct Inode {
 /// In-memory filesystem
 pub struct MemFs {
   priv inodes : Array[Inode]
-  mut next_id : Int
+  mut next_id : Int32
 }
 
 ///|
 /// Create a new empty filesystem
 pub fn MemFs::new() -> MemFs {
-  let fs = MemFs::{ inodes: [], next_id: 0 }
+  let fs = MemFs::{ inodes: [], next_id: 0, }
   // Create root directory
   let root_id = fs.alloc_inode(InodeData::Directory(Map([])))
   guard! root_id == 0
@@ -31,7 +31,7 @@ pub fn MemFs::new() -> MemFs {
 }
 
 ///|
-fn MemFs::alloc_inode(self : MemFs, data : InodeData) -> Int {
+fn MemFs::alloc_inode(self : MemFs, data : InodeData) -> Int32 {
   let id = self.next_id
   self.next_id += 1
   self.inodes.push(Inode::{ data, })
@@ -39,7 +39,7 @@ fn MemFs::alloc_inode(self : MemFs, data : InodeData) -> Int {
 }
 
 ///|
-fn MemFs::get_inode(self : MemFs, id : Int) -> Inode? {
+fn MemFs::get_inode(self : MemFs, id : Int32) -> Inode? {
   if id >= 0 && id < self.inodes.length() {
     Some(self.inodes[id])
   } else {
@@ -49,7 +49,7 @@ fn MemFs::get_inode(self : MemFs, id : Int) -> Inode? {
 
 ///|
 /// Resolve path to inode id
-fn MemFs::resolve(self : MemFs, path : String) -> Int? {
+fn MemFs::resolve(self : MemFs, path : String) -> Int32? {
   let normalized = normalize_path(path)
   if normalized == "/" {
     return Some(0)
@@ -152,9 +152,9 @@ pub impl FileSystemBackend for MemFs with fn stat(self, path) {
         Some(inode) =>
           match inode.data {
             File(data) =>
-              FileStat::{ file_type: FileType::File, size: data.length() }
+              FileStat::{ file_type: FileType::File, size: data.length(), }
             Directory(_) =>
-              FileStat::{ file_type: FileType::Directory, size: 0 }
+              FileStat::{ file_type: FileType::Directory, size: 0, }
           }
         None => raise FsError::NotFound(path)
       }
@@ -178,7 +178,7 @@ pub impl FileSystemBackend for MemFs with fn readdir(self, path) {
                       File(_) => FileType::File
                       Directory(_) => FileType::Directory
                     }
-                    result.push(DirEntry::{ name, file_type })
+                    result.push(DirEntry::{ name, file_type, })
                   }
                   None => ()
                 }
@@ -427,4 +427,24 @@ pub impl FileSystemBackend for MemFs with fn rm_rf(self, path) {
     self.rm_rf(child_path)
   }
   self.rmdir(normalized)
+}
+
+///|
+pub extend MemFs with FileSystemBackend::{
+  read_file,
+  read_string,
+  exists,
+  is_file,
+  is_dir,
+  stat,
+  readdir,
+  write_file,
+  write_string,
+  mkdir,
+  mkdir_p,
+  remove,
+  rmdir,
+  rename,
+  copy_file,
+  rm_rf,
 }

@@ -3,7 +3,7 @@
 ///|
 /// Result of WASM plugin execution
 pub struct WasmExecResult {
-  exit_code : Int
+  exit_code : Int32
   stdout : Bytes
   stderr : Bytes
 }
@@ -11,13 +11,16 @@ pub struct WasmExecResult {
 ///|
 /// Create a successful result with stdout
 pub fn WasmExecResult::ok(stdout : Bytes) -> WasmExecResult {
-  { exit_code: 0, stdout, stderr: Bytes::new(0) }
+  { exit_code: 0, stdout, stderr: Bytes::new(0), }
 }
 
 ///|
 /// Create a failed result with stderr
-pub fn WasmExecResult::error(exit_code : Int, stderr : Bytes) -> WasmExecResult {
-  { exit_code, stdout: Bytes::new(0), stderr }
+pub fn WasmExecResult::error(
+  exit_code : Int32,
+  stderr : Bytes,
+) -> WasmExecResult {
+  { exit_code, stdout: Bytes::new(0), stderr, }
 }
 
 ///|

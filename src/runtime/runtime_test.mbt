@@ -90,14 +90,14 @@ test "AgentRuntime::mcp_call checks capability" {
 
   // Allowed tool
   let result = rt.mcp_call("file_read", Some("{}"), fn(_tool, _input) {
-    { success: true, output: Some("result"), error: None }
+    { success: true, output: Some("result"), error: None, }
   })
   assert_true(result.success)
 
   // Denied tool
   let denied = try {
     let _ = rt.mcp_call("shell_exec", None, fn(_, _) {
-      { success: true, output: None, error: None }
+      { success: true, output: None, error: None, }
     })
     Ok(())
   } catch {
@@ -121,7 +121,7 @@ test "AgentRuntime::http_request logs effect" {
     _,
     _,
   ) {
-    { status: 200, body: b"response" }
+    { status: 200, body: b"response", }
   })
   assert_eq(response.status, 200)
 

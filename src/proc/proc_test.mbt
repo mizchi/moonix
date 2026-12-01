@@ -23,7 +23,7 @@ test "basic process lifecycle" {
 
   // Process should be zombie
   match sched.get_process(pid) {
-    Some(proc) => assert_eq(proc.get_state().to_string(), "Zombie")
+    Some(proc) => assert_eq(Show::to_string(proc.get_state()), "Zombie")
     None => panic()
   }
   assert_eq(count, 3)
@@ -35,7 +35,7 @@ test "semaphore synchronization" {
   let sem = @proc.Semaphore::new(0) // Start locked
   let sem_id = sem.get_id()
   sched.register_semaphore(sem)
-  let result : Ref[String] = { val: "" }
+  let result : Ref[String] = { val: "", }
 
   // Producer - releases semaphore after doing work
   let _producer = sched.spawn(
@@ -78,7 +78,7 @@ test "semaphore synchronization" {
 ///|
 test "multiple processes round-robin" {
   let sched = @proc.Scheduler::new()
-  let order : Ref[String] = { val: "" }
+  let order : Ref[String] = { val: "", }
 
   // Process A
   let mut a_count = 0
@@ -120,7 +120,7 @@ test "multiple processes round-robin" {
 ///|
 test "sleep and wake" {
   let sched = @proc.Scheduler::new()
-  let order : Ref[String] = { val: "" }
+  let order : Ref[String] = { val: "", }
 
   // Sleeper - sleeps for 2 ticks
   let mut sleeper_state = 0
@@ -179,7 +179,7 @@ test "waitpid" {
 
   // Parent waits for child
   let mut parent_state = 0
-  let exit_code : Ref[Int] = { val: -1 }
+  let exit_code : Ref[Int32] = { val: -1, }
   let _parent = sched.spawn(
     "parent",
     @proc.ProcessFn::new(fn(_proc) {
@@ -204,7 +204,7 @@ test "waitpid" {
 ///|
 test "signal handling" {
   let sched = @proc.Scheduler::new()
-  let got_signal : Ref[Bool] = { val: false }
+  let got_signal : Ref[Bool] = { val: false, }
 
   // Process with signal handler
   let pid = sched.spawn(
